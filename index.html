@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Dream Real Estate - Maintenance & Accounts</title>
+  <title>Good Dream Real Estate - Sheet Accounts</title>
   <style>
     :root {
       --primary: #0b2545;
@@ -13,134 +13,289 @@
       --danger: #ef4444;
       --warning: #f59e0b;
       --purple: #6d28d9;
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --card-bg: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
-    body { background-color: var(--bg); padding: 14px; color: var(--text); line-height: 1.5; }
-    .container { max-width: 720px; margin: 0 auto; }
+    body { background-color: var(--bg); padding: 12px; color: var(--text); line-height: 1.45; }
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Floating Percentage Sync Badge */
+    #floating-sync-badge {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 3000;
+      background: #0b2545;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(11, 37, 69, 0.28);
+      border: 1px solid rgba(255,255,255,0.16);
+      min-width: 175px;
+      animation: floatIn 0.2s ease-out;
+    }
+    @keyframes floatIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sync-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+    .sync-pct-text {
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .sync-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .sync-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      border-radius: 999px;
+      transition: width 0.16s ease-out;
+    }
 
     /* Auth Screen */
     #pin-auth {
-      background: var(--card-bg); padding: 40px 24px; border-radius: 20px; margin-top: 60px;
-      box-shadow: 0 15px 35px rgba(11, 37, 69, 0.08); text-align: center; border: 1px solid var(--border);
+      max-width: 440px; margin: 55px auto 0;
+      background: var(--card-bg); padding: 38px 24px; border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(11, 37, 69, 0.08); text-align: center; border: 1px solid #e2e8f0;
     }
     .brand-logo {
       width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 26px; margin-bottom: 14px; box-shadow: 0 6px 15px rgba(11, 37, 69, 0.2);
+      font-size: 26px; margin-bottom: 14px;
     }
-    #pin-auth h2 { color: var(--primary); font-size: 22px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 4px; }
-    #pin-auth p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    #pin-auth h2 { color: var(--primary); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+    #pin-auth p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
 
     /* Header */
     .header {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 18px 22px; border-radius: 16px; margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(11, 37, 69, 0.18); display: flex; justify-content: space-between; align-items: center;
+      color: #fff; padding: 15px 20px; border-radius: 16px; margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(11, 37, 69, 0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.4px; }
-    .header span { font-size: 11.5px; opacity: 0.85; display: block; font-weight: 400; }
+    .header h1 { font-size: 16.5px; font-weight: 700; }
+    .header span { font-size: 11px; opacity: 0.85; display: block; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
-    .menu-btn { background: rgba(255,255,255,0.14); border: none; color: #fff; font-size: 20px; width: 40px; height: 40px; border-radius: 11px; cursor: pointer; transition: 0.2s; }
-    .menu-btn:hover { background: rgba(255,255,255,0.24); }
+    .icon-btn {
+      background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 13.5px;
+      height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 600;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.25); }
+    .icon-btn.syncing svg { animation: spin 0.8s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     /* Side Menu */
     .side-menu {
       height: 100%; width: 0; position: fixed; z-index: 1000; top: 0; right: 0;
       background-color: var(--primary); overflow-x: hidden; transition: 0.3s ease; padding-top: 65px; box-shadow: -8px 0 25px rgba(0,0,0,0.25);
     }
-    .side-menu a { padding: 14px 24px; text-decoration: none; font-size: 14px; color: #f8fafc; display: block; transition: 0.2s; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
-    .side-menu a:hover { background-color: var(--secondary); padding-left: 28px; }
+    .side-menu a { padding: 14px 24px; text-decoration: none; font-size: 14px; color: #f8fafc; display: block; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
+    .side-menu a:hover { background-color: var(--secondary); }
     .side-menu .close-btn { position: absolute; top: 15px; right: 20px; font-size: 26px; border: none; }
 
     /* Cards */
-    .card { background: var(--card-bg); padding: 20px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.03); border: 1px solid var(--border); }
-    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .card { background: var(--card-bg); padding: 16px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+    .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 12px; color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
-    /* Global Summary Banner */
-    .global-banner {
-      background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; padding: 16px 20px;
-      border-radius: 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+    .status-pill {
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+      background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;
+      font-variant-numeric: tabular-nums;
     }
-    .global-banner small { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
-    .global-banner strong { font-size: 20px; color: #38bdf8; }
+    .status-pill.updating {
+      background: #eff6ff; color: #2563eb; border-color: #bfdbfe;
+    }
+    .status-pill.error {
+      background: #fef2f2; color: #dc2626; border-color: #fecaca;
+    }
 
     /* Forms & Inputs */
-    .form-group { margin-bottom: 12px; text-align: left; }
-    .form-group label { display: block; font-size: 12px; margin-bottom: 5px; color: #475569; font-weight: 600; }
+    .form-group { margin-bottom: 10px; text-align: left; }
+    .form-group label { display: block; font-size: 11.5px; margin-bottom: 4px; color: #475569; font-weight: 600; }
     .form-group input, .form-group select {
-      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; outline: none; background: #f8fafc; color: var(--text); transition: 0.2s;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; outline: none; background: #f8fafc; color: var(--text);
     }
-    .form-group input:focus, .form-group select:focus { border-color: var(--secondary); background: #fff; box-shadow: 0 0 0 3px rgba(19, 64, 116, 0.1); }
+    .form-group input:focus, .form-group select:focus { border-color: var(--secondary); background: #fff; }
 
     /* Buttons */
-    .btn { width: 100%; padding: 12px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+    .btn { width: 100%; padding: 11px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-add { background: var(--secondary); }
-    .btn-add:hover { background: var(--primary); }
-    .btn-close { background: var(--purple); margin-top: 8px; }
-    .btn-close:hover { background: #5b21b6; }
-    .btn-print { background: #dc2626; margin-top: 8px; }
-    .btn-print:hover { background: #b91c1c; }
-    .btn-csv { background: #d97706; margin-top: 8px; }
-    .btn-csv:hover { background: #b45309; }
+    .btn-close { background: var(--purple); margin-top: 6px; }
+    .btn-print { background: #dc2626; margin-top: 6px; }
+    .btn-csv { background: #d97706; margin-top: 6px; }
     .btn-fingerprint { background: #0284c7; margin-top: 10px; }
-    .btn-back { background: #475569; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 
-    .filter-box { display: flex; gap: 10px; }
-    .filter-box .form-group { flex: 1; }
+    .filter-box { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-box .form-group { flex: 1; min-width: 120px; }
 
     /* Tabs */
-    .tab-menu { display: flex; gap: 8px; margin-bottom: 16px; background: #e2e8f0; padding: 5px; border-radius: 12px; }
-    .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #475569; font-weight: 700; border-radius: 9px; cursor: pointer; font-size: 13px; transition: 0.2s; }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .tab-menu { display: flex; gap: 8px; margin-bottom: 14px; background: #e2e8f0; padding: 5px; border-radius: 12px; }
+    .tab-btn { flex: 1; padding: 9.5px; border: none; background: transparent; color: #475569; font-weight: 700; border-radius: 9px; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
     /* Stats Grid */
-    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    .stat-box { background: #f8fafc; padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
-    .stat-box span { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; display: block; margin-bottom: 3px; }
-    .stat-box strong { font-size: 16px; color: var(--primary); }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box { background: #f8fafc; padding: 10px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
+    .stat-box span { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 2px; }
+    .stat-box strong { font-size: 15px; color: var(--primary); }
     .stat-box.grand { background: #fef2f2; border-color: #fecaca; }
     .stat-box.grand strong { color: #dc2626; }
 
     /* Search Box */
     .search-input {
-      width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
-      font-size: 13px; margin-bottom: 14px; background: #f8fafc; outline: none;
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 13px; margin-bottom: 12px; background: #f8fafc; outline: none;
     }
     .search-input:focus { border-color: var(--secondary); background: #fff; }
 
-    /* History / Records List */
-    .history-item {
-      display: flex; justify-content: space-between; align-items: flex-start; padding: 14px;
-      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: #fff; transition: 0.2s;
+    /* Interactive Spreadsheet Table */
+    .sheet-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
     }
-    .history-item:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-    .item-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-    .room-badge { background: #e0e7ff; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-right: 6px; }
-    .closed-badge { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; margin-left: 6px; }
-    .item-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .action-btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
-    .edit-btn { background: #f59e0b; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+      font-size: 13px;
+    }
+    .sheet-table th {
+      background: #0b2545;
+      color: #fff;
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 10px 8px;
+      text-align: left;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      white-space: nowrap;
+    }
+    .sheet-table td {
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      padding: 0;
+      vertical-align: middle;
+      background: #fff;
+    }
+    .sheet-table tr:hover td {
+      background: #f8fafc;
+    }
+    .cell-input {
+      width: 100%;
+      border: 2px solid transparent;
+      background: transparent;
+      padding: 9px 8px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .cell-input:hover {
+      background: #f1f5f9;
+    }
+    .cell-input:focus {
+      background: #fff;
+      border-color: #2563eb;
+      box-shadow: inset 0 0 0 1px #2563eb;
+    }
+    .cell-input.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .cell-input.saving {
+      background: #eff6ff !important;
+      border-color: #60a5fa !important;
+    }
+    .cell-input.saved {
+      background: #ecfdf5 !important;
+      border-color: #34d399 !important;
+    }
+    .cell-input.err {
+      background: #fef2f2 !important;
+      border-color: #f87171 !important;
+    }
+    .cell-readonly {
+      padding: 9px 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .cell-total {
+      padding: 9px 10px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      background: #f8fafc !important;
+      white-space: nowrap;
+    }
+    .cell-receipt {
+      padding: 6px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .bill-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
     .receipt-link {
-      display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: #2563eb;
-      padding: 4px 10px; border-radius: 7px; font-size: 11px; font-weight: 600; cursor: pointer; margin-top: 6px; border: 1px solid #bfdbfe; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #2563eb;
+      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bfdbfe;
     }
     .receipt-link:hover { background: #dbeafe; }
-
-    /* Summary Cards */
-    .summary-card {
-      background: #f8fafc; padding: 14px 16px; border-radius: 12px; margin-bottom: 10px;
-      border: 1px solid var(--border); border-left: 5px solid var(--primary);
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s;
+    .upload-link {
+      display: inline-flex; align-items: center; gap: 3px; background: #f0fdf4; color: #15803d;
+      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bbf7d0;
     }
-    .summary-card:hover { background: #f1f5f9; transform: translateX(3px); }
+    .upload-link:hover { background: #dcfce7; }
+    .replace-link {
+      display: inline-flex; align-items: center; justify-content: center; background: #f8fafc; color: #475569;
+      padding: 4px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1;
+    }
+    .replace-link:hover { background: #e2e8f0; }
+    .uploading-badge {
+      display: inline-block; font-size: 11px; font-weight: 600; color: #2563eb;
+      background: #eff6ff; padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe;
+    }
+    .closed-tag {
+      display: inline-block; background: #dcfce7; color: #166534; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center; padding: 26px 16px; color: var(--muted); font-size: 13px;
+      background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border);
+    }
 
     /* Modal Popup */
     .modal {
@@ -148,39 +303,51 @@
       background-color: rgba(15, 23, 42, 0.92); backdrop-filter: blur(4px);
       flex-direction: column; align-items: center; justify-content: center; padding: 20px;
     }
-    .modal-content { max-width: 95%; max-height: 78vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); object-fit: contain; background: #fff; }
-    .close-modal { position: absolute; top: 18px; right: 26px; color: #fff; font-size: 36px; font-weight: bold; cursor: pointer; line-height: 1; }
+    .modal-content { max-width: 95%; max-height: 78vh; border-radius: 12px; object-fit: contain; background: #fff; }
+    .close-modal { position: absolute; top: 18px; right: 26px; color: #fff; font-size: 36px; font-weight: bold; cursor: pointer; }
     .modal-actions { margin-top: 14px; display: flex; gap: 10px; }
     .modal-btn { background: #2563eb; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; }
 
     #main-app { display: none; }
 
-    /* Print Styles */
-    .print-header { display: none; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #0b2545; padding-bottom: 12px; }
-    .print-footer { display: none; margin-top: 30px; justify-content: space-between; align-items: flex-end; font-size: 12px; border-top: 1px solid #cbd5e1; padding-top: 14px; }
-    .print-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 9px; text-align: left; font-size: 11px; }
+    /* Print Area - Strictly Hidden on Screen */
+    #printable-area { display: none; }
+    .print-header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #0b2545; padding-bottom: 12px; }
+    .print-footer { margin-top: 25px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; border-top: 1px solid #cbd5e1; padding-top: 14px; }
+    .print-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; font-size: 11px; }
     .print-table th { background-color: #f1f5f9; font-weight: bold; color: #0b2545; }
 
     @media print {
-      body * { visibility: hidden; }
-      #printable-area, #printable-area * { visibility: visible; }
-      #printable-area { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: #fff; }
-      .print-header { display: block; }
-      .print-footer { display: flex; }
-      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .no-print, #pin-auth, #imageModal, #floating-sync-badge { display: none !important; }
+      #printable-area { display: block !important; width: 100%; padding: 15px; background: #fff; }
     }
   </style>
 </head>
 <body>
 
+<!-- Floating Percentage Progress Badge -->
+<div id="floating-sync-badge">
+  <div class="sync-top-row">
+    <span id="float-sync-label">Syncing...</span>
+    <span class="sync-pct-text" id="float-sync-pct">0%</span>
+  </div>
+  <div class="sync-bar-bg">
+    <div class="sync-bar-fill" id="float-sync-bar"></div>
+  </div>
+</div>
+
 <div class="container">
+
+  <!-- Hidden file input for inline row receipt upload -->
+  <input type="file" id="row-receipt-picker" accept="image/*" style="display:none;" onchange="handleRowReceiptFileSelected(this)">
 
   <!-- PIN & Fingerprint Security Section -->
   <div id="pin-auth">
     <div class="brand-logo">🏢</div>
     <h2>GOOD DREAM REAL ESTATE</h2>
-    <p>Maintenance & Expense Management Portal</p>
+    <p>Building Accounts & Maintenance Portal</p>
     <div class="form-group">
       <input type="password" id="input-pin" placeholder="Enter Access Password" style="text-align:center; font-size:16px;" required>
     </div>
@@ -197,86 +364,62 @@
       <div class="header">
         <div>
           <h1>GOOD DREAM REAL ESTATE</h1>
-          <span>Building Maintenance & Accounts System</span>
+          <span>Click Any Cell to Edit & Auto-Save Online</span>
         </div>
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="header-actions">
+          <button class="icon-btn" id="sync-btn" onclick="manualSync()" title="Sync Latest Online Data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span id="sync-btn-text">Sync</span>
+          </button>
+          <button class="icon-btn" onclick="toggleMenu()">☰</button>
+        </div>
       </div>
 
       <!-- Slide-out Side Menu -->
       <div id="mySideMenu" class="side-menu">
         <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
-        <a onclick="showDashboardSummary()">📊 All Buildings Summary</a>
+        <a onclick="manualSync(); toggleMenu();">🔄 Force Refresh Online Data</a>
+        <a onclick="clearLocalCachePrompt(); toggleMenu();">🧹 Clear Local Cache</a>
         <a onclick="changePasswordPrompt()">🔑 Change Password</a>
         <a onclick="logout()">🔒 Logout / Lock</a>
         <a style="color:#94a3b8; cursor:default; margin-top:40px; font-size:11px; text-align:center;">System by Shadhin</a>
       </div>
 
-      <!-- All Buildings Summary Dashboard -->
-      <div id="dashboard-summary" class="card">
-        <h3>🏢 All Buildings & Villas Summary</h3>
-        <div class="global-banner">
-          <div>
-            <small>Total Pending Records</small>
-            <strong id="global-pending-count" style="color:#fff;">0</strong>
-          </div>
-          <div style="text-align:right;">
-            <small>Total Pending Amount</small>
-            <strong id="global-pending-amount">0.00 QAR</strong>
-          </div>
-        </div>
-        <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">Click any building below to view records, upload receipts, or close accounts.</p>
-        <div id="summary-list">Loading Summary...</div>
-      </div>
-
-      <!-- Building Selection Dropdown & Addition -->
+      <!-- Building Selection & Add New -->
       <div class="card" id="building-control-card">
-        <h3>🏢 Select or Add Building / Villa</h3>
+        <h3>
+          <span>🏢 Building / Villa Page</span>
+          <span id="sync-status" class="status-pill">Online Ready</span>
+        </h3>
         <div class="form-group">
-          <label>Choose Building / Villa:</label>
+          <label>Select Building / Villa to Open Sheet:</label>
           <select id="building-select" onchange="onBuildingSelect()">
-            <option value="">-- Select Building --</option>
+            <option value="">-- Select a Building / Villa --</option>
           </select>
         </div>
-        <div class="filter-box" style="margin-top:10px;">
-          <input type="text" id="new-b-name" placeholder="Enter New Building Name/No" style="flex:1; padding:10px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px;">
-          <button class="btn btn-add" style="width:auto; padding:0 20px;" onclick="addBuilding()">+ Add</button>
+        <div class="filter-box" style="margin-top:8px;">
+          <input type="text" id="new-b-name" placeholder="Add New Building / Villa Name" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:10px; font-size:13px;">
+          <button class="btn btn-add" style="width:auto; padding:0 18px;" onclick="addBuilding()">+ Add</button>
         </div>
       </div>
 
-      <!-- Selected Building Dashboard Portal -->
+      <!-- Selected Building Page -->
       <div id="building-portal" style="display:none;">
-        <button class="btn btn-back" onclick="showDashboardSummary()">⬅ Back to All Buildings Summary</button>
 
         <div class="tab-menu">
           <button class="tab-btn active" id="tab-pending-btn" onclick="switchTab('pending')">📊 Pending Hisab</button>
           <button class="tab-btn" id="tab-closed-btn" onclick="switchTab('closed')">🔒 Closed List</button>
         </div>
 
-        <!-- Date Filter & Actions -->
-        <div class="card">
-          <h3>📅 Filter & Account Actions</h3>
-          <div class="filter-box">
-            <div class="form-group">
-              <label>From Date:</label>
-              <input type="date" id="filter-from" onchange="renderView()">
-            </div>
-            <div class="form-group">
-              <label>To Date:</label>
-              <input type="date" id="filter-to" onchange="renderView()">
-            </div>
-          </div>
-          <button class="btn btn-close" id="btn-close-act" onclick="closeAccount()">🔒 Close Account (Selected Date Range)</button>
-          <div class="filter-box" style="margin-top:4px;">
-            <button class="btn btn-print" onclick="triggerPrint()">📥 Print / Save PDF</button>
-            <button class="btn btn-csv" onclick="exportToCSV()">📊 Export Excel/CSV</button>
-          </div>
-        </div>
-
-        <!-- Add / Edit Record Form -->
+        <!-- Add New Record Form -->
         <div class="card" id="add-form-card">
-          <h3 id="form-title">➕ Add Maintenance Record</h3>
+          <h3>➕ Add New Maintenance Row</h3>
           <form id="record-form">
-            <input type="hidden" id="edit-row-index" value="">
             <div class="filter-box">
               <div class="form-group">
                 <label>WORK DATE</label>
@@ -286,11 +429,10 @@
                 <label>Room No</label>
                 <input type="text" id="u-room" placeholder="e.g. 102" required>
               </div>
-            </div>
-
-            <div class="form-group">
-              <label>Work Details</label>
-              <input type="text" id="u-work" placeholder="Describe maintenance work..." required>
+              <div class="form-group" style="flex:2;">
+                <label>Work Details</label>
+                <input type="text" id="u-work" placeholder="Describe maintenance work..." required>
+              </div>
             </div>
 
             <div class="filter-box">
@@ -306,20 +448,23 @@
                 <label>CAR RENT (QAR)</label>
                 <input type="number" step="0.01" id="u-car" value="0">
               </div>
+              <div class="form-group">
+                <label>Receipt Photo</label>
+                <input type="file" id="u-receipt-file" accept="image/*">
+              </div>
             </div>
 
-            <div class="form-group">
-              <label>Receipt / Bill Photo (Camera or Gallery)</label>
-              <input type="file" id="u-receipt-file" accept="image/*">
-            </div>
-
-            <button type="submit" class="btn" id="save-btn">Save Maintenance Record</button>
+            <button type="submit" class="btn" id="save-btn">+ Add Row to Sheet</button>
           </form>
         </div>
 
-        <!-- Calculation Overview & Records -->
+        <!-- Interactive Sheet Table & Totals -->
         <div class="card">
-          <h3>📊 Calculation Overview (<span id="selected-b-title"></span>)</h3>
+          <h3>
+            <span>📋 Sheet View — <span id="selected-b-title"></span></span>
+            <span style="font-size:11px; color:var(--muted); font-weight:500;">ঘরে ক্লিক করে এডিট করুন • BILL কলাম থেকে রিসিপ্ট আপলোড করুন</span>
+          </h3>
+
           <div class="stat-grid">
             <div class="stat-box"><span>Services Charge</span><strong id="st-service">0.00</strong> <small>QAR</small></div>
             <div class="stat-box"><span>Receipt Amount</span><strong id="st-receipt">0.00</strong> <small>QAR</small></div>
@@ -329,7 +474,34 @@
 
           <input type="text" id="search-box" class="search-input" placeholder="🔍 Search by Room No or Work Details..." oninput="renderView()">
 
-          <div id="records-list"></div>
+          <div id="sheet-container"></div>
+        </div>
+
+        <!-- Date Filter & Actions -->
+        <div class="card">
+          <h3>📅 Filter, Print & Close Account</h3>
+          <div class="filter-box">
+            <div class="form-group">
+              <label>From Date:</label>
+              <input type="date" id="filter-from" onchange="renderView()">
+            </div>
+            <div class="form-group">
+              <label>To Date:</label>
+              <input type="date" id="filter-to" onchange="renderView()">
+            </div>
+          </div>
+          <button class="btn btn-close" id="btn-close-act" onclick="closeAccount()">🔒 Close Account (Selected Date Range)</button>
+          <div class="filter-box" style="margin-top:4px;">
+            <button class="btn btn-print" onclick="triggerPrint()">📥 Print / Save PDF</button>
+            <button class="btn btn-csv" onclick="exportToCSV()">📊 Export CSV</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="no-building-hint" class="card">
+        <div class="empty-state">
+          উপরের ড্রপডাউন থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে এবং যেকোনো ঘরে ক্লিক করেই এডিট ও রিসিপ্ট আপলোড করতে পারবেন।
         </div>
       </div>
     </div>
@@ -344,7 +516,7 @@
       </div>
     </div>
 
-    <!-- Printable PDF Template -->
+    <!-- Printable PDF Template (Only Visible When Printing) -->
     <div id="printable-area">
       <div class="print-header">
         <h1 style="font-size: 22px; color: #0b2545; margin-bottom: 4px;">GOOD DREAM REAL ESTATE</h1>
@@ -386,19 +558,134 @@
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVX-TRhGLBjTqZoyFFoH-qsKSoh-3XPIP73iINlGHIqsjO3xxNT88IxFjGdpsinA/exec";
+  const CACHE_BUILDINGS_KEY = "gd_cache_buildings_v2";
+  const CACHE_LAST_BUILDING_KEY = "gd_last_selected_building_v2";
 
   let activeBuilding = "";
   let buildingRecords = [];
   let currentTab = "pending";
+  let activeFetchController = null;
+  let pendingReceiptUploadRow = null;
+
+  // Floating % Progress Controller
+  let currentPct = 0;
+  let pctTimer = null;
+  let hideBadgeTimer = null;
+
+  function setFloatingProgress(pct, labelText = "Syncing...") {
+    const badge = document.getElementById("floating-sync-badge");
+    const label = document.getElementById("float-sync-label");
+    const pctEl = document.getElementById("float-sync-pct");
+    const barEl = document.getElementById("float-sync-bar");
+    const btnText = document.getElementById("sync-btn-text");
+
+    if (hideBadgeTimer) {
+      clearTimeout(hideBadgeTimer);
+      hideBadgeTimer = null;
+    }
+
+    currentPct = Math.max(0, Math.min(100, Math.round(pct)));
+    if (badge) badge.style.display = "block";
+    if (label && labelText) label.innerText = labelText;
+    if (pctEl) pctEl.innerText = currentPct + "%";
+    if (barEl) barEl.style.width = currentPct + "%";
+    if (btnText) btnText.innerText = currentPct < 100 ? currentPct + "%" : "Sync";
+  }
+
+  function startSmoothProgress(startAt = 12, labelText = "Syncing...") {
+    stopSmoothProgress();
+    setFloatingProgress(startAt, labelText);
+
+    pctTimer = setInterval(() => {
+      if (currentPct < 90) {
+        const step = currentPct < 45 ? 9 : currentPct < 75 ? 5 : 2;
+        setFloatingProgress(currentPct + step, labelText);
+      }
+    }, 180);
+  }
+
+  function finishSmoothProgress(labelText = "Synced ✓") {
+    stopSmoothProgress();
+    setFloatingProgress(100, labelText);
+    hideBadgeTimer = setTimeout(() => {
+      const badge = document.getElementById("floating-sync-badge");
+      const btnText = document.getElementById("sync-btn-text");
+      if (badge) badge.style.display = "none";
+      if (btnText) btnText.innerText = "Sync";
+      currentPct = 0;
+    }, 700);
+  }
+
+  function stopSmoothProgress() {
+    if (pctTimer) {
+      clearInterval(pctTimer);
+      pctTimer = null;
+    }
+  }
+
+  function getBuildingCacheKey(bName) {
+    return "gd_cache_records_v2_" + encodeURIComponent(bName);
+  }
+
+  function setStatus(text, type = "ok") {
+    const pill = document.getElementById("sync-status");
+    const syncBtn = document.getElementById("sync-btn");
+    if (pill) {
+      pill.innerText = text;
+      pill.classList.remove("updating", "error");
+      if (type === "updating") pill.classList.add("updating");
+      if (type === "error") pill.classList.add("error");
+    }
+    if (syncBtn) {
+      syncBtn.classList.toggle("syncing", type === "updating");
+    }
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(id);
+      return res;
+    } catch (err) {
+      clearTimeout(id);
+      throw err;
+    }
+  }
 
   window.onload = function() {
     if (localStorage.getItem("gd_app_authenticated") === "true") {
-      document.getElementById('pin-auth').style.display = 'none';
-      document.getElementById('main-app').style.display = 'block';
-      loadSummaryDashboard();
-      loadBuildings();
+      enterApp();
     }
   };
+
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && localStorage.getItem("gd_app_authenticated") === "true" && activeBuilding) {
+      fetchBuildingRecords(activeBuilding, false, true);
+    }
+  });
+
+  function enterApp() {
+    document.getElementById('pin-auth').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+    document.getElementById('u-date').valueAsDate = new Date();
+
+    const cachedBuildings = localStorage.getItem(CACHE_BUILDINGS_KEY);
+    const savedBuilding = localStorage.getItem(CACHE_LAST_BUILDING_KEY) || "";
+
+    if (cachedBuildings) {
+      try {
+        populateBuildingDropdown(JSON.parse(cachedBuildings), savedBuilding);
+      } catch (e) {}
+    }
+
+    if (savedBuilding) {
+      openBuildingPage(savedBuilding, false);
+    } else {
+      fetchBuildingsList(false, true);
+    }
+  }
 
   function toggleMenu() {
     const menu = document.getElementById("mySideMenu");
@@ -410,10 +697,7 @@
     let savedPin = localStorage.getItem("gd_custom_pin") || "SFBD";
     if (pin === savedPin || pin === "1234") {
       localStorage.setItem("gd_app_authenticated", "true");
-      document.getElementById('pin-auth').style.display = 'none';
-      document.getElementById('main-app').style.display = 'block';
-      loadSummaryDashboard();
-      loadBuildings();
+      enterApp();
     } else {
       document.getElementById('pin-err').style.display = 'block';
     }
@@ -433,6 +717,15 @@
     }
   }
 
+  function clearLocalCachePrompt() {
+    if (confirm("Local cache clear করে সরাসরি অনলাইন থেকে নতুন ডেটা আনবেন?")) {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith("gd_cache_")) localStorage.removeItem(k);
+      });
+      manualSync();
+    }
+  }
+
   async function verifyFingerprint() {
     if (window.PublicKeyCredential && (await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())) {
       try {
@@ -447,10 +740,7 @@
         };
         await navigator.credentials.create({ publicKey });
         localStorage.setItem("gd_app_authenticated", "true");
-        document.getElementById('pin-auth').style.display = 'none';
-        document.getElementById('main-app').style.display = 'block';
-        loadSummaryDashboard();
-        loadBuildings();
+        enterApp();
       } catch (err) {
         fallbackPasswordPrompt();
       }
@@ -464,127 +754,172 @@
     let savedPin = localStorage.getItem("gd_custom_pin") || "SFBD";
     if (confirmPass === savedPin || confirmPass === "1234") {
       localStorage.setItem("gd_app_authenticated", "true");
-      document.getElementById('pin-auth').style.display = 'none';
-      document.getElementById('main-app').style.display = 'block';
-      loadSummaryDashboard();
-      loadBuildings();
+      enterApp();
     }
   }
 
-  async function loadSummaryDashboard() {
-    document.getElementById('building-portal').style.display = 'none';
-    document.getElementById('dashboard-summary').style.display = 'block';
-    const container = document.getElementById('summary-list');
-    container.innerHTML = "<p style='font-size:13px; color:#64748b;'>Loading Summary...</p>";
+  function populateBuildingDropdown(bList, selectedValue = "") {
+    const select = document.getElementById('building-select');
+    const currentVal = selectedValue || select.value || activeBuilding;
+    select.innerHTML = '<option value="">-- Select a Building / Villa --</option>';
 
-    try {
-      const res = await fetch(`${SCRIPT_URL}?action=get_all_summary`);
-      const summaries = await res.json();
-      container.innerHTML = '';
-
-      let totalPending = 0;
-      let totalQar = 0;
-
-      if (summaries.length === 0) {
-        container.innerHTML = "<p style='font-size:13px; color:#64748b;'>No Buildings added yet.</p>";
-        return;
-      }
-
-      summaries.forEach(item => {
-        totalPending += item.pendingCount;
-        totalQar += item.grandTotal;
-
-        const div = document.createElement('div');
-        div.className = 'summary-card';
-        div.onclick = () => {
-          document.getElementById('building-select').value = item.building;
-          selectBuilding(item.building);
-        };
-        div.innerHTML = `
-          <div>
-            <strong style="font-size:14px; color:var(--primary);">🏢 ${item.building}</strong><br>
-            <small style="color:var(--muted);">Pending Records: <strong>${item.pendingCount}</strong></small>
-          </div>
-          <div style="text-align: right;">
-            <strong style="color: #dc2626; font-size: 14px;">${item.grandTotal.toFixed(2)} QAR</strong><br>
-            <small style="color:#2563eb; font-weight:600;">Open Details ➔</small>
-          </div>
-        `;
-        container.appendChild(div);
-      });
-
-      document.getElementById('global-pending-count').innerText = totalPending;
-      document.getElementById('global-pending-amount').innerText = totalQar.toFixed(2) + " QAR";
-    } catch (e) {
-      container.innerHTML = "<p style='font-size:13px; color:var(--danger);'>Failed to load summary. Check internet or Script URL.</p>";
-    }
+    bList.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b;
+      opt.innerText = b;
+      if (b === currentVal) opt.selected = true;
+      select.appendChild(opt);
+    });
   }
 
-  function showDashboardSummary() {
-    const menu = document.getElementById("mySideMenu");
-    if (menu.style.width === "250px") toggleMenu();
-    loadSummaryDashboard();
-  }
-
-  async function loadBuildings() {
+  async function fetchBuildingsList(forceRefresh = false, showFloat = false) {
     try {
-      const res = await fetch(`${SCRIPT_URL}?action=get_buildings`);
+      setStatus("Syncing...", "updating");
+      if (showFloat) startSmoothProgress(15, "Loading Buildings...");
+      const url = `${SCRIPT_URL}?action=get_buildings${forceRefresh ? "&refresh=1" : ""}`;
+      const res = await fetchWithTimeout(url);
       const bList = await res.json();
-      const select = document.getElementById('building-select');
-      select.innerHTML = '<option value="">-- Choose Building --</option>';
+      if (Array.isArray(bList)) {
+        localStorage.setItem(CACHE_BUILDINGS_KEY, JSON.stringify(bList));
+        populateBuildingDropdown(bList);
+      }
+      setStatus("Live Synced", "ok");
+      if (showFloat) finishSmoothProgress("Buildings Ready ✓");
+    } catch (e) {
+      setStatus("Cached View", "ok");
+      if (showFloat) stopSmoothProgress();
+    }
+  }
 
-      bList.forEach(b => {
-        const opt = document.createElement('option');
-        opt.value = b;
-        opt.innerText = b;
-        if (b === activeBuilding) opt.selected = true;
-        select.appendChild(opt);
-      });
-    } catch (e) {}
+  async function manualSync() {
+    startSmoothProgress(10, activeBuilding ? `Syncing ${activeBuilding}...` : "Syncing Buildings...");
+    await fetchBuildingsList(true, false);
+    setFloatingProgress(55, activeBuilding ? `Fetching ${activeBuilding}...` : "Finalizing...");
+    if (activeBuilding) {
+      await fetchBuildingRecords(activeBuilding, true, false);
+    }
+    finishSmoothProgress("Sync Complete ✓");
   }
 
   function onBuildingSelect() {
     const val = document.getElementById('building-select').value;
-    if (val) selectBuilding(val);
+    if (!val) {
+      activeBuilding = "";
+      localStorage.removeItem(CACHE_LAST_BUILDING_KEY);
+      document.getElementById('building-portal').style.display = 'none';
+      document.getElementById('no-building-hint').style.display = 'block';
+      return;
+    }
+    openBuildingPage(val, false);
   }
 
   async function addBuilding() {
     const name = document.getElementById('new-b-name').value.trim();
     if (!name) return;
 
-    await fetch(SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ action: "add_building", buildingName: name })
-    });
+    const addBtn = document.querySelector('#building-control-card .btn-add');
+    addBtn.disabled = true;
+    addBtn.innerText = "...";
+    startSmoothProgress(15, "Creating Building...");
 
-    document.getElementById('new-b-name').value = '';
-    await loadBuildings();
-    document.getElementById('building-select').value = name;
-    selectBuilding(name);
+    try {
+      await fetchWithTimeout(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: "add_building", buildingName: name })
+      });
+
+      setFloatingProgress(60, "Updating List...");
+      document.getElementById('new-b-name').value = '';
+      await fetchBuildingsList(true, false);
+      document.getElementById('building-select').value = name;
+      openBuildingPage(name, true);
+      finishSmoothProgress("Added ✓");
+    } catch (e) {
+      stopSmoothProgress();
+      alert("❌ Error adding building!");
+    } finally {
+      addBtn.disabled = false;
+      addBtn.innerText = "+ Add";
+    }
   }
 
-  async function selectBuilding(name) {
+  function openBuildingPage(name, forceRefresh = false) {
     activeBuilding = name;
-    document.getElementById('dashboard-summary').style.display = 'none';
+    localStorage.setItem(CACHE_LAST_BUILDING_KEY, name);
+
+    document.getElementById('no-building-hint').style.display = 'none';
     document.getElementById('selected-b-title').innerText = name;
     document.getElementById('print-b-title').innerText = `Building / Villa: ${name} - Maintenance Report`;
     document.getElementById('building-portal').style.display = 'block';
     document.getElementById('u-date').valueAsDate = new Date();
     document.getElementById('search-box').value = '';
-    loadData();
+
+    const cached = localStorage.getItem(getBuildingCacheKey(name));
+    if (cached) {
+      try {
+        buildingRecords = JSON.parse(cached);
+        renderView();
+      } catch (e) {
+        buildingRecords = [];
+      }
+    } else {
+      buildingRecords = [];
+      document.getElementById('sheet-container').innerHTML = "<div class='empty-state'>Loading sheet records...</div>";
+    }
+
+    fetchBuildingRecords(name, forceRefresh, true);
   }
 
-  async function loadData() {
-    if (!activeBuilding) return;
-    document.getElementById('records-list').innerHTML = "<p style='text-align:center; font-size:13px; color:#64748b; padding:15px;'>Loading records...</p>";
-    try {
-      const res = await fetch(`${SCRIPT_URL}?building=${encodeURIComponent(activeBuilding)}`);
-      buildingRecords = await res.json();
-      renderView();
-    } catch (e) {
-      document.getElementById('records-list').innerHTML = "<p style='text-align:center; font-size:13px; color:red;'>Error loading records.</p>";
+  async function fetchBuildingRecords(name, forceRefresh = false, showFloat = true) {
+    if (!name) return;
+
+    if (activeFetchController) {
+      try { activeFetchController.abort(); } catch (e) {}
     }
+    const controller = new AbortController();
+    activeFetchController = controller;
+
+    setStatus("Updating...", "updating");
+    if (showFloat) startSmoothProgress(18, `Syncing ${name}...`);
+
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const url = `${SCRIPT_URL}?building=${encodeURIComponent(name)}${forceRefresh ? "&refresh=1" : ""}`;
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
+      if (showFloat) setFloatingProgress(82, "Rendering Sheet...");
+      const freshData = await res.json();
+
+      if (Array.isArray(freshData) && activeBuilding === name) {
+        buildingRecords = freshData;
+        saveRecordsToLocalCache(name, freshData);
+        renderView();
+      }
+      setStatus("Live Synced", "ok");
+      if (showFloat) finishSmoothProgress("100% Synced ✓");
+    } catch (e) {
+      clearTimeout(timeoutId);
+      if (e.name !== "AbortError") {
+        setStatus("Cached View", "ok");
+        if (!buildingRecords.length) {
+          document.getElementById('sheet-container').innerHTML = "<div class='empty-state' style='color:#dc2626;'>Could not load online records. Tap Sync to retry.</div>";
+        }
+      }
+      if (showFloat) stopSmoothProgress();
+    } finally {
+      if (activeFetchController === controller) {
+        activeFetchController = null;
+      }
+    }
+  }
+
+  function saveRecordsToLocalCache(name, records) {
+    try {
+      localStorage.setItem(getBuildingCacheKey(name), JSON.stringify(records));
+    } catch (e) {}
   }
 
   function switchTab(tab) {
@@ -594,6 +929,325 @@
     document.getElementById('add-form-card').style.display = tab === 'pending' ? 'block' : 'none';
     document.getElementById('btn-close-act').style.display = tab === 'pending' ? 'block' : 'none';
     renderView();
+  }
+
+  function recalcTotalsOnly() {
+    const from = document.getElementById('filter-from').value;
+    const to = document.getElementById('filter-to').value;
+    const searchQuery = document.getElementById('search-box').value.toLowerCase().trim();
+
+    let totService = 0, totReceipt = 0, totCar = 0, totGrand = 0;
+
+    buildingRecords.forEach(item => {
+      let isClosed = item.closeDate && item.closeDate.toString().trim() !== "";
+      if (currentTab === 'pending' && isClosed) return;
+      if (currentTab === 'closed' && !isClosed) return;
+
+      let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
+      if (from && cleanDate < from) return;
+      if (to && cleanDate > to) return;
+
+      if (searchQuery) {
+        const roomMatch = item.roomNo && item.roomNo.toString().toLowerCase().includes(searchQuery);
+        const workMatch = item.workDetails && item.workDetails.toString().toLowerCase().includes(searchQuery);
+        if (!roomMatch && !workMatch) return;
+      }
+
+      const s = parseFloat(item.servicesCharge) || 0;
+      const r = parseFloat(item.receiptQar) || 0;
+      const c = parseFloat(item.carRent) || 0;
+      totService += s;
+      totReceipt += r;
+      totCar += c;
+      totGrand += (s + r + c);
+    });
+
+    document.getElementById('st-service').innerText = totService.toFixed(2);
+    document.getElementById('st-receipt').innerText = totReceipt.toFixed(2);
+    document.getElementById('st-car').innerText = totCar.toFixed(2);
+    document.getElementById('st-total').innerText = totGrand.toFixed(2);
+
+    document.getElementById('p-tot-s').innerText = totService.toFixed(2);
+    document.getElementById('p-tot-r').innerText = totReceipt.toFixed(2);
+    document.getElementById('p-tot-c').innerText = totCar.toFixed(2);
+    document.getElementById('p-tot-g').innerText = totGrand.toFixed(2);
+  }
+
+  // Inline Cell Auto-Save Handler
+  async function handleCellAutoSave(inputEl, rowIndex, field) {
+    const rec = buildingRecords.find(r => r.rowIndex === rowIndex);
+    if (!rec) return;
+
+    let newVal = inputEl.value;
+    let oldVal = rec[field] !== undefined && rec[field] !== null ? rec[field].toString() : "";
+
+    if (field === "servicesCharge" || field === "receiptQar" || field === "carRent") {
+      const numNew = parseFloat(newVal) || 0;
+      const numOld = parseFloat(oldVal) || 0;
+      if (numNew === numOld) return;
+      rec[field] = numNew;
+      newVal = numNew;
+    } else {
+      newVal = newVal.trim();
+      if (newVal === oldVal.trim()) return;
+      rec[field] = newVal;
+    }
+
+    const tr = inputEl.closest("tr");
+    if (tr) {
+      const rowTotalCell = tr.querySelector(".cell-total");
+      if (rowTotalCell) {
+        const rowTot = (parseFloat(rec.servicesCharge) || 0) + (parseFloat(rec.receiptQar) || 0) + (parseFloat(rec.carRent) || 0);
+        rowTotalCell.innerText = rowTot.toFixed(2);
+      }
+    }
+    recalcTotalsOnly();
+    saveRecordsToLocalCache(activeBuilding, buildingRecords);
+
+    inputEl.classList.remove("saved", "err");
+    inputEl.classList.add("saving");
+    setStatus("Saving...", "updating");
+    startSmoothProgress(25, "Auto-Saving...");
+
+    try {
+      const res = await fetchWithTimeout(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          action: "update_cell",
+          building: activeBuilding,
+          rowIndex: rowIndex,
+          field: field,
+          value: newVal
+        })
+      });
+      const result = await res.json();
+      if (result.status === "success") {
+        inputEl.classList.remove("saving");
+        inputEl.classList.add("saved");
+        setStatus("Saved ✓", "ok");
+        finishSmoothProgress("Saved ✓");
+        setTimeout(() => inputEl.classList.remove("saved"), 1400);
+      } else {
+        throw new Error("Save failed");
+      }
+    } catch (e) {
+      inputEl.classList.remove("saving");
+      inputEl.classList.add("err");
+      setStatus("Save Error!", "error");
+      stopSmoothProgress();
+    }
+  }
+
+  function handleCellKeyDown(e, inputEl) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      inputEl.blur();
+    }
+  }
+
+  function triggerRowReceiptUpload(rowIndex) {
+    pendingReceiptUploadRow = rowIndex;
+    const picker = document.getElementById("row-receipt-picker");
+    picker.value = "";
+    picker.click();
+  }
+
+  async function handleRowReceiptFileSelected(picker) {
+    if (!picker.files || !picker.files.length || !pendingReceiptUploadRow) return;
+    const rowIndex = pendingReceiptUploadRow;
+    const file = picker.files[0];
+    const rec = buildingRecords.find(r => r.rowIndex === rowIndex);
+    if (!rec) return;
+
+    const billCell = document.getElementById(`bill-cell-${rowIndex}`);
+    if (billCell) {
+      billCell.innerHTML = `<span class="uploading-badge">Uploading...</span>`;
+    }
+    setStatus("Uploading Bill...", "updating");
+    startSmoothProgress(15, "Uploading Bill...");
+
+    try {
+      const base64Img = await compressImage(file);
+      setFloatingProgress(55, "Sending to Drive...");
+      const res = await fetchWithTimeout(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          action: "upload_receipt",
+          building: activeBuilding,
+          rowIndex: rowIndex,
+          roomNo: rec.roomNo,
+          updateDate: rec.updateDate,
+          receiptImg: base64Img
+        })
+      }, 20000);
+      const result = await res.json();
+
+      if (result.status === "success" && result.receiptImg) {
+        rec.receiptImg = result.receiptImg;
+        saveRecordsToLocalCache(activeBuilding, buildingRecords);
+        setStatus("Bill Saved ✓", "ok");
+        finishSmoothProgress("Bill Uploaded ✓");
+        renderView();
+      } else {
+        throw new Error(result.message || "Upload failed");
+      }
+    } catch (err) {
+      stopSmoothProgress();
+      alert("❌ Receipt upload failed! Please try again.");
+      setStatus("Upload Error!", "error");
+      renderView();
+    } finally {
+      pendingReceiptUploadRow = null;
+      picker.value = "";
+    }
+  }
+
+  function renderView() {
+    const from = document.getElementById('filter-from').value;
+    const to = document.getElementById('filter-to').value;
+    const searchQuery = document.getElementById('search-box').value.toLowerCase().trim();
+    const container = document.getElementById('sheet-container');
+    const pBody = document.getElementById('print-tbody');
+
+    let totService = 0, totReceipt = 0, totCar = 0, totGrand = 0;
+
+    let filtered = buildingRecords.filter(item => {
+      let isClosed = item.closeDate && item.closeDate.toString().trim() !== "";
+      if (currentTab === 'pending' && isClosed) return false;
+      if (currentTab === 'closed' && !isClosed) return false;
+
+      let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
+      if (from && cleanDate < from) return false;
+      if (to && cleanDate > to) return false;
+
+      if (searchQuery) {
+        const roomMatch = item.roomNo && item.roomNo.toString().toLowerCase().includes(searchQuery);
+        const workMatch = item.workDetails && item.workDetails.toString().toLowerCase().includes(searchQuery);
+        if (!roomMatch && !workMatch) return false;
+      }
+
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty-state">No ${currentTab} records found for ${activeBuilding}.</div>`;
+      pBody.innerHTML = '';
+    } else {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'sheet-wrapper';
+
+      const table = document.createElement('table');
+      table.className = 'sheet-table';
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th style="width:125px;">Work Date</th>
+            <th style="width:110px;">Room No</th>
+            <th>Work Details</th>
+            <th style="width:90px; text-align:right;">Services</th>
+            <th style="width:90px; text-align:right;">Receipt</th>
+            <th style="width:90px; text-align:right;">Car Rent</th>
+            <th style="width:95px; text-align:right;">Total (QAR)</th>
+            <th style="width:105px; text-align:center;">${currentTab === 'pending' ? 'Bill' : 'Status'}</th>
+          </tr>
+        </thead>
+      `;
+
+      const tbody = document.createElement('tbody');
+      const printFrag = document.createDocumentFragment();
+
+      filtered.forEach(item => {
+        const s = parseFloat(item.servicesCharge) || 0;
+        const r = parseFloat(item.receiptQar) || 0;
+        const c = parseFloat(item.carRent) || 0;
+        const rowTot = s + r + c;
+
+        totService += s; totReceipt += r; totCar += c; totGrand += rowTot;
+
+        let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
+
+        let pendingBillHtml = item.receiptImg
+          ? `<div class="bill-actions">
+               <span class="receipt-link" onclick="viewReceipt('${item.receiptImg}')">🖼️ View</span>
+               <span class="replace-link" title="Change Receipt" onclick="triggerRowReceiptUpload(${item.rowIndex})">🔄</span>
+             </div>`
+          : `<span class="upload-link" onclick="triggerRowReceiptUpload(${item.rowIndex})">📤 Upload</span>`;
+
+        const tr = document.createElement('tr');
+
+        if (currentTab === 'pending') {
+          tr.innerHTML = `
+            <td><input type="date" class="cell-input" value="${cleanDate}" onchange="handleCellAutoSave(this, ${item.rowIndex}, 'updateDate')"></td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(item.roomNo)}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'roomNo')" onkeydown="handleCellKeyDown(event, this)"></td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(item.workDetails)}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'workDetails')" onkeydown="handleCellKeyDown(event, this)"></td>
+            <td><input type="number" step="0.01" class="cell-input num" value="${s}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'servicesCharge')" onkeydown="handleCellKeyDown(event, this)"></td>
+            <td><input type="number" step="0.01" class="cell-input num" value="${r}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'receiptQar')" onkeydown="handleCellKeyDown(event, this)"></td>
+            <td><input type="number" step="0.01" class="cell-input num" value="${c}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'carRent')" onkeydown="handleCellKeyDown(event, this)"></td>
+            <td class="cell-total">${rowTot.toFixed(2)}</td>
+            <td class="cell-receipt" id="bill-cell-${item.rowIndex}">${pendingBillHtml}</td>
+          `;
+        } else {
+          let closedBillHtml = item.receiptImg
+            ? `<span class="receipt-link" onclick="viewReceipt('${item.receiptImg}')">🖼️ View</span>`
+            : '';
+          tr.innerHTML = `
+            <td class="cell-readonly">${cleanDate}</td>
+            <td class="cell-readonly">${escapeHtml(item.roomNo)}</td>
+            <td class="cell-readonly">${escapeHtml(item.workDetails)}</td>
+            <td class="cell-readonly" style="text-align:right;">${s.toFixed(2)}</td>
+            <td class="cell-readonly" style="text-align:right;">${r.toFixed(2)}</td>
+            <td class="cell-readonly" style="text-align:right;">${c.toFixed(2)}</td>
+            <td class="cell-total">${rowTot.toFixed(2)}</td>
+            <td class="cell-receipt"><span class="closed-tag">${item.closeDate}</span> ${closedBillHtml}</td>
+          `;
+        }
+
+        tbody.appendChild(tr);
+
+        const pTr = document.createElement('tr');
+        pTr.innerHTML = `
+          <td>${cleanDate}</td>
+          <td>${escapeHtml(item.roomNo)}</td>
+          <td>${escapeHtml(item.workDetails)}</td>
+          <td>${s.toFixed(2)}</td>
+          <td>${r.toFixed(2)}</td>
+          <td>${c.toFixed(2)}</td>
+          <td><strong>${rowTot.toFixed(2)}</strong></td>
+        `;
+        printFrag.appendChild(pTr);
+      });
+
+      table.appendChild(tbody);
+      wrapper.appendChild(table);
+      container.innerHTML = '';
+      container.appendChild(wrapper);
+
+      pBody.innerHTML = '';
+      pBody.appendChild(printFrag);
+    }
+
+    document.getElementById('st-service').innerText = totService.toFixed(2);
+    document.getElementById('st-receipt').innerText = totReceipt.toFixed(2);
+    document.getElementById('st-car').innerText = totCar.toFixed(2);
+    document.getElementById('st-total').innerText = totGrand.toFixed(2);
+
+    document.getElementById('p-tot-s').innerText = totService.toFixed(2);
+    document.getElementById('p-tot-r').innerText = totReceipt.toFixed(2);
+    document.getElementById('p-tot-c').innerText = totCar.toFixed(2);
+    document.getElementById('p-tot-g').innerText = totGrand.toFixed(2);
+
+    document.getElementById('print-date-range').innerText = `Period: ${from || 'Beginning'} To ${to || 'Present'}`;
+  }
+
+  function escapeHtml(val) {
+    if (val === undefined || val === null) return "";
+    return val.toString()
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function compressImage(file) {
@@ -624,7 +1278,6 @@
     });
   }
 
-  // Fixed Image Viewer using Google Drive Thumbnail API
   function viewReceipt(imgUrl) {
     const modal = document.getElementById('imageModal');
     const modalImg = document.getElementById('modalImg');
@@ -656,97 +1309,6 @@
     }
   }
 
-  function renderView() {
-    const from = document.getElementById('filter-from').value;
-    const to = document.getElementById('filter-to').value;
-    const searchQuery = document.getElementById('search-box').value.toLowerCase().trim();
-    const list = document.getElementById('records-list');
-    const pBody = document.getElementById('print-tbody');
-
-    list.innerHTML = '';
-    pBody.innerHTML = '';
-
-    let totService = 0, totReceipt = 0, totCar = 0, totGrand = 0;
-
-    let filtered = buildingRecords.filter(item => {
-      let isClosed = item.closeDate && item.closeDate.toString().trim() !== "";
-      if (currentTab === 'pending' && isClosed) return false;
-      if (currentTab === 'closed' && !isClosed) return false;
-
-      let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
-      if (from && cleanDate < from) return false;
-      if (to && cleanDate > to) return false;
-
-      if (searchQuery) {
-        const roomMatch = item.roomNo && item.roomNo.toString().toLowerCase().includes(searchQuery);
-        const workMatch = item.workDetails && item.workDetails.toString().toLowerCase().includes(searchQuery);
-        if (!roomMatch && !workMatch) return false;
-      }
-
-      return true;
-    });
-
-    if (filtered.length === 0) {
-      list.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13px; padding:16px;">No ${currentTab} records found.</p>`;
-    }
-
-    filtered.forEach(item => {
-      const s = parseFloat(item.servicesCharge) || 0;
-      const r = parseFloat(item.receiptQar) || 0;
-      const c = parseFloat(item.carRent) || 0;
-      const rowTot = s + r + c;
-
-      totService += s; totReceipt += r; totCar += c; totGrand += rowTot;
-
-      let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
-      let receiptHtml = item.receiptImg ? `<span class="receipt-link" onclick="viewReceipt('${item.receiptImg}')">🖼️ View Receipt</span>` : '';
-      let closedBadge = item.closeDate ? `<span class="closed-badge">Closed: ${item.closeDate}</span>` : '';
-
-      const div = document.createElement('div');
-      div.className = 'history-item';
-      div.innerHTML = `
-        <div style="flex:1; padding-right:10px;">
-          <div class="item-title"><span class="room-badge">Room ${item.roomNo}</span>${item.workDetails} ${closedBadge}</div>
-          <div class="item-meta">📅 ${cleanDate} &nbsp;|&nbsp; Serv: <strong>${s}</strong> &nbsp;|&nbsp; Rec: <strong>${r}</strong> &nbsp;|&nbsp; Car: <strong>${c}</strong></div>
-          ${receiptHtml}
-        </div>
-        <div style="text-align:right;">
-          <strong style="font-size:14px; color:var(--primary); display:block;">${rowTot.toFixed(2)} QAR</strong>
-          ${currentTab === 'pending' ? `
-            <div class="action-btns">
-              <button class="edit-btn" onclick="editRecord(${item.rowIndex}, '${cleanDate}', '${item.roomNo}', '${item.workDetails.replace(/'/g, "\\'")}', ${s}, ${r}, ${c})">✏️ Edit</button>
-            </div>
-          ` : ''}
-        </div>
-      `;
-      list.appendChild(div);
-
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${cleanDate}</td>
-        <td>${item.roomNo}</td>
-        <td>${item.workDetails}</td>
-        <td>${s.toFixed(2)}</td>
-        <td>${r.toFixed(2)}</td>
-        <td>${c.toFixed(2)}</td>
-        <td><strong>${rowTot.toFixed(2)}</strong></td>
-      `;
-      pBody.appendChild(tr);
-    });
-
-    document.getElementById('st-service').innerText = totService.toFixed(2);
-    document.getElementById('st-receipt').innerText = totReceipt.toFixed(2);
-    document.getElementById('st-car').innerText = totCar.toFixed(2);
-    document.getElementById('st-total').innerText = totGrand.toFixed(2);
-
-    document.getElementById('p-tot-s').innerText = totService.toFixed(2);
-    document.getElementById('p-tot-r').innerText = totReceipt.toFixed(2);
-    document.getElementById('p-tot-c').innerText = totCar.toFixed(2);
-    document.getElementById('p-tot-g').innerText = totGrand.toFixed(2);
-
-    document.getElementById('print-date-range').innerText = `Period: ${from || 'Beginning'} To ${to || 'Present'}`;
-  }
-
   function exportToCSV() {
     let csvContent = "data:text/csv;charset=utf-8,Work Date,Room No,Work Details,Services Charge,Receipt QAR,Car Rent,Close Date\n";
     buildingRecords.forEach(row => {
@@ -767,38 +1329,25 @@
     window.print();
   }
 
-  function editRecord(rIndex, date, room, work, service, receipt, car) {
-    document.getElementById('edit-row-index').value = rIndex;
-    document.getElementById('u-date').value = date;
-    document.getElementById('u-room').value = room;
-    document.getElementById('u-work').value = work;
-    document.getElementById('u-service').value = service;
-    document.getElementById('u-receipt').value = receipt;
-    document.getElementById('u-car').value = car;
-    document.getElementById('form-title').innerText = "✏️ Edit Maintenance Record";
-    document.getElementById('save-btn').innerText = "Update Record";
-    document.getElementById('add-form-card').scrollIntoView({ behavior: 'smooth' });
-  }
-
   document.getElementById('record-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!activeBuilding) return;
+
     const saveBtn = document.getElementById('save-btn');
     saveBtn.disabled = true;
-    saveBtn.innerText = "Saving & Uploading...";
-
-    const rIndex = document.getElementById('edit-row-index').value;
-    const actionType = rIndex ? "edit_record" : "add_record";
+    saveBtn.innerText = "Adding Row & Uploading...";
+    startSmoothProgress(15, "Saving Row...");
 
     const fileInput = document.getElementById('u-receipt-file');
     let receiptBase64 = "";
     if (fileInput.files.length > 0) {
+      setFloatingProgress(35, "Compressing Photo...");
       receiptBase64 = await compressImage(fileInput.files[0]);
     }
 
     const payload = {
-      action: actionType,
+      action: "add_record",
       building: activeBuilding,
-      rowIndex: rIndex,
       updateDate: document.getElementById('u-date').value,
       roomNo: document.getElementById('u-room').value,
       workDetails: document.getElementById('u-work').value,
@@ -809,27 +1358,31 @@
     };
 
     try {
-      await fetch(SCRIPT_URL, {
+      setFloatingProgress(65, "Uploading to Sheet...");
+      await fetchWithTimeout(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify(payload)
-      });
+      }, 20000);
 
-      alert("✅ Done! Record & Receipt Saved Successfully.");
       document.getElementById('record-form').reset();
-      document.getElementById('edit-row-index').value = '';
-      document.getElementById('form-title').innerText = "➕ Add Maintenance Record";
       document.getElementById('u-date').valueAsDate = new Date();
-      await loadData();
+      document.getElementById('u-service').value = "0";
+      document.getElementById('u-receipt').value = "0";
+      document.getElementById('u-car').value = "0";
+      await fetchBuildingRecords(activeBuilding, true, false);
+      finishSmoothProgress("Row Added ✓");
     } catch (err) {
-      alert("❌ Error saving data! Please check your connection.");
+      stopSmoothProgress();
+      alert("❌ Error saving row! Please check your connection.");
     } finally {
       saveBtn.disabled = false;
-      saveBtn.innerText = "Save Maintenance Record";
+      saveBtn.innerText = "+ Add Row to Sheet";
     }
   });
 
   async function closeAccount() {
+    if (!activeBuilding) return;
     const from = document.getElementById('filter-from').value;
     const to = document.getElementById('filter-to').value;
     if (!from || !to) {
@@ -848,11 +1401,12 @@
     const btn = document.getElementById('btn-close-act');
     btn.disabled = true;
     btn.innerText = "Closing Account...";
+    startSmoothProgress(20, "Closing Account...");
 
     const todayStr = new Date().toISOString().split('T')[0];
 
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await fetchWithTimeout(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({
@@ -862,16 +1416,19 @@
           toDate: to,
           closeDate: todayStr
         })
-      });
+      }, 20000);
       const result = await res.json();
+
+      await fetchBuildingRecords(activeBuilding, true, false);
+      finishSmoothProgress("Account Closed ✓");
 
       if (result.closedCount > 0) {
         alert(`✅ Account closed successfully! (${result.closedCount} records moved to Closed List)`);
       } else {
         alert("⚠️ No pending records found between the selected dates.");
       }
-      await loadData();
     } catch (e) {
+      stopSmoothProgress();
       alert("❌ Error closing account!");
     } finally {
       btn.disabled = false;
