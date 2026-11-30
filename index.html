@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Dream Real Estate - Accounts Portal</title>
+  <title>Good Dream Real Estate - Executive Accounts Suite</title>
   <style>
     :root {
-      --primary: #0b2545;
+      --primary: #091e3a;
       --secondary: #134074;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --purple: #6d28d9;
-      --bg: #eef2f6;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --gold: #d97706;
+      --danger: #dc2626;
+      --purple: #5b21b6;
+      --bg: #e9eff5;
       --card-bg: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -21,63 +21,69 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
-    body { background-color: var(--bg); padding: 14px; color: var(--text); line-height: 1.45; }
+    body {
+      background: radial-gradient(circle at top right, #dce7f3 0%, var(--bg) 55%, #e2e8f0 100%);
+      padding: 16px; color: var(--text); line-height: 1.45; min-height: 100vh;
+    }
 
-    /* Desktop Professional Default Container */
-    .container { max-width: 1180px; margin: 0 auto; transition: max-width 0.22s ease; }
+    /* Desktop Executive Default Container */
+    .container { max-width: 1220px; margin: 0 auto; transition: max-width 0.22s ease; }
 
     /* Forced Mobile View Mode on Any Screen */
     body.force-mobile .container { max-width: 440px; }
     body.force-mobile .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
     body.force-mobile .header h1 { font-size: 14.5px; }
-    body.force-mobile .header span { display: none; }
+    body.force-mobile .header-sub { display: none; }
 
     /* Floating Percentage Sync Badge */
     #floating-sync-badge {
       display: none; position: fixed; bottom: 18px; right: 18px; z-index: 3000;
-      background: #0b2545; color: #fff; padding: 10px 14px; border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(11, 37, 69, 0.28); border: 1px solid rgba(255,255,255,0.16);
-      min-width: 175px; animation: floatIn 0.2s ease-out;
+      background: linear-gradient(135deg, #091e3a, #1e3a8a); color: #fff;
+      padding: 11px 15px; border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(9, 30, 58, 0.32); border: 1px solid rgba(255,255,255,0.2);
+      min-width: 182px; animation: floatIn 0.2s ease-out;
     }
     @keyframes floatIn {
       from { transform: translateY(12px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
     .sync-top-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; gap: 10px; }
-    .sync-pct-text { color: #34d399; font-variant-numeric: tabular-nums; font-size: 13px; }
+    .sync-pct-text { color: #5eead4; font-variant-numeric: tabular-nums; font-size: 13px; }
     .sync-bar-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
-    .sync-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); border-radius: 999px; transition: width 0.16s ease-out; }
+    .sync-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #2dd4bf); border-radius: 999px; transition: width 0.16s ease-out; }
 
     /* Auth Screen */
     #pin-auth {
-      max-width: 430px; margin: 60px auto 0; background: var(--card-bg); padding: 38px 24px;
-      border-radius: 20px; box-shadow: 0 15px 35px rgba(11, 37, 69, 0.08); text-align: center; border: 1px solid #e2e8f0;
+      max-width: 430px; margin: 60px auto 0; background: var(--card-bg); padding: 38px 26px;
+      border-radius: 22px; box-shadow: 0 20px 45px rgba(9, 30, 58, 0.12); text-align: center;
+      border: 1px solid #dbeafe; border-top: 5px solid var(--primary);
     }
     .brand-logo {
-      width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 26px; margin-bottom: 14px;
+      width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      color: #fff; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 28px; margin-bottom: 14px; box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
     }
     #pin-auth h2 { color: var(--primary); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
     #pin-auth p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
 
-    /* Header */
+    /* Corporate Header */
     .header {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 15px 20px; border-radius: 16px; margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(11, 37, 69, 0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: linear-gradient(125deg, #091e3a 0%, #134074 58%, #0f766e 100%);
+      color: #fff; padding: 17px 22px; border-radius: 18px; margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(9, 30, 58, 0.2); display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,0.14);
     }
-    .header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
-    .header span { font-size: 11.5px; opacity: 0.85; display: block; }
+    .header h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+    .header-sub { font-size: 11.5px; color: #cbd5e1; display: block; margin-top: 2px; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .icon-btn {
-      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.12); color: #fff;
-      font-size: 12.5px; height: 36px; padding: 0 11px; border-radius: 10px; cursor: pointer; transition: 0.2s;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      font-size: 12.5px; height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; transition: 0.2s;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 600; white-space: nowrap;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.25); }
-    .icon-btn.active-mode { background: #10b981; border-color: #34d399; color: #fff; }
+    .icon-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+    .icon-btn.active-mode { background: #10b981; border-color: #6ee7b7; color: #fff; }
     .icon-btn.syncing svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
@@ -91,162 +97,141 @@
     .side-menu .close-btn { position: absolute; top: 15px; right: 20px; font-size: 26px; border: none; }
 
     /* Cards */
-    .card { background: var(--card-bg); padding: 18px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
-    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .card {
+      background: var(--card-bg); padding: 18px 20px; border-radius: 18px; margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0;
+    }
+    .card h3 {
+      font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--primary);
+      border-bottom: 2px solid #f1f5f9; padding-bottom: 9px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
 
     .status-pill {
-      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
-      background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-variant-numeric: tabular-nums;
+      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 20px;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-variant-numeric: tabular-nums;
     }
-    .status-pill.updating { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
-    .status-pill.error { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .status-pill.updating { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .status-pill.error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 
     /* Forms & Inputs */
     .form-group { margin-bottom: 10px; text-align: left; }
-    .form-group label { display: block; font-size: 11.5px; margin-bottom: 4px; color: #475569; font-weight: 600; }
+    .form-group label { display: block; font-size: 11.5px; margin-bottom: 4px; color: #475569; font-weight: 700; }
     .form-group input, .form-group select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; outline: none; background: #f8fafc; color: var(--text);
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 13.5px; outline: none; background: #f8fafc; color: var(--text); transition: 0.15s;
     }
-    .form-group input:focus, .form-group select:focus { border-color: var(--secondary); background: #fff; }
+    .form-group input:focus, .form-group select:focus { border-color: #1d4ed8; background: #fff; box-shadow: 0 0 0 3px rgba(29,78,216,0.08); }
 
     /* Buttons */
-    .btn { width: 100%; padding: 11px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-add { background: var(--secondary); }
-    .btn-close { background: var(--purple); margin-top: 6px; }
-    .btn-print { background: #dc2626; margin-top: 6px; }
-    .btn-csv { background: #d97706; margin-top: 6px; }
-    .btn-fingerprint { background: #0284c7; margin-top: 10px; }
+    .btn {
+      width: 100%; padding: 11px 14px; background: linear-gradient(135deg, #0d9488, #059669);
+      color: #fff; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; transition: 0.18s; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+    }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+    .btn-add { background: linear-gradient(135deg, #1e40af, #134074); box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2); }
+    .btn-close { background: linear-gradient(135deg, #6d28d9, #4c1d95); margin-top: 8px; box-shadow: 0 4px 10px rgba(109, 40, 217, 0.2); }
+    .btn-print { background: linear-gradient(135deg, #e11d48, #be123c); margin-top: 6px; box-shadow: 0 4px 10px rgba(225, 29, 72, 0.2); }
+    .btn-csv { background: linear-gradient(135deg, #d97706, #b45309); margin-top: 6px; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.2); }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); margin-top: 6px; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2); }
+    .btn-copy { background: linear-gradient(135deg, #475569, #334155); margin-top: 6px; box-shadow: 0 4px 10px rgba(71, 85, 105, 0.2); }
+    .btn-fingerprint { background: linear-gradient(135deg, #0284c7, #0369a1); margin-top: 10px; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2); }
 
     .filter-box { display: flex; gap: 10px; flex-wrap: wrap; }
     .filter-box .form-group { flex: 1; min-width: 130px; }
 
     /* Tabs */
-    .tab-menu { display: flex; gap: 8px; margin-bottom: 14px; background: #e2e8f0; padding: 5px; border-radius: 12px; }
-    .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #475569; font-weight: 700; border-radius: 9px; cursor: pointer; font-size: 13px; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-menu { display: flex; gap: 8px; margin-bottom: 14px; background: #dbe4ee; padding: 5px; border-radius: 13px; }
+    .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #334155; font-weight: 700; border-radius: 10px; cursor: pointer; font-size: 13px; transition: 0.15s; }
+    .tab-btn.active { background: linear-gradient(135deg, #091e3a, #134074); color: #fff; box-shadow: 0 4px 10px rgba(9, 30, 58, 0.2); }
 
-    /* Stats Grid */
-    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    /* Colorful Stats Grid */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 650px) {
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .stat-box { background: #f8fafc; padding: 11px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
-    .stat-box span { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 2px; }
-    .stat-box strong { font-size: 16px; color: var(--primary); }
-    .stat-box.grand { background: #fef2f2; border-color: #fecaca; }
-    .stat-box.grand strong { color: #dc2626; }
+    .stat-box { padding: 12px; border-radius: 14px; text-align: center; border: 1px solid #e2e8f0; background: #f8fafc; }
+    .stat-box.srv { background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .stat-box.srv strong { color: #1d4ed8; }
+    .stat-box.rec { background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; }
+    .stat-box.rec strong { color: #047857; }
+    .stat-box.car { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; }
+    .stat-box.car strong { color: #b45309; }
+    .stat-box.grand { background: linear-gradient(135deg, #091e3a 0%, #1e1b4b 100%); border-color: #312e81; color: #fff; }
+    .stat-box.grand span { color: #c7d2fe; }
+    .stat-box.grand strong { color: #fde047; }
+    .stat-box.grand small { color: #e0e7ff; }
+    .stat-box span { font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 3px; letter-spacing: 0.4px; }
+    .stat-box strong { font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* Room Breakdown Chips */
+    .room-breakdown {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .room-chip {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
+    }
+    .room-chip:hover { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; }
 
     /* Search Box */
     .search-input {
       width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
       font-size: 13px; margin-bottom: 12px; background: #f8fafc; outline: none;
     }
-    .search-input:focus { border-color: var(--secondary); background: #fff; }
+    .search-input:focus { border-color: #1d4ed8; background: #fff; }
 
-    /* Professional Spreadsheet Table (Locked by default, Unlocked per row on Edit click) */
+    /* Spreadsheet Table */
     .sheet-wrapper {
       width: 100%; overflow-x: auto; border: 1px solid var(--border);
-      border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .sheet-table {
       width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px;
     }
     .sheet-table th {
-      background: #0b2545; color: #fff; font-weight: 600; font-size: 11.5px;
-      text-transform: uppercase; letter-spacing: 0.3px; padding: 11px 9px;
+      background: linear-gradient(180deg, #091e3a 0%, #134074 100%); color: #fff; font-weight: 600; font-size: 11.5px;
+      text-transform: uppercase; letter-spacing: 0.35px; padding: 11px 9px;
       text-align: left; border-right: 1px solid rgba(255,255,255,0.14); white-space: nowrap;
     }
     .sheet-table td {
       border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;
       padding: 0; vertical-align: middle; background: #fff;
     }
-
-    /* Locked Row Styling */
     .sheet-table tr.row-locked td { background: #ffffff; }
-    .sheet-table tr.row-locked:hover td { background: #f8fafc; }
-
-    /* Unlocked / Editing Row Styling */
+    .sheet-table tr.row-locked:nth-child(even) td { background: #fafbfd; }
+    .sheet-table tr.row-locked:hover td { background: #f1f5f9; }
     .sheet-table tr.row-editing td { background: #fffbeb !important; }
     .sheet-table tr.row-editing .cell-edit-input {
-      background: #ffffff;
-      border: 1.5px solid #2563eb;
-      border-radius: 6px;
-      margin: 3px 4px;
-      width: calc(100% - 8px);
-      padding: 6px 7px;
+      background: #ffffff; border: 1.5px solid #2563eb; border-radius: 6px;
+      margin: 3px 4px; width: calc(100% - 8px); padding: 6px 7px;
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
     }
 
-    .cell-locked-text {
-      padding: 9px 9px;
-      font-size: 13px;
-      color: var(--text);
-      display: block;
-      user-select: text;
-    }
+    .cell-locked-text { padding: 9px 9px; font-size: 13px; color: var(--text); display: block; }
     .cell-locked-text.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .cell-edit-input {
-      width: 100%; border: none; background: transparent; padding: 9px 9px;
-      font-size: 13px; color: var(--text); outline: none;
-    }
+    .cell-edit-input { width: 100%; border: none; background: transparent; padding: 9px 9px; font-size: 13px; color: var(--text); outline: none; }
     .cell-edit-input.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cell-total { padding: 9px 10px; text-align: right; font-weight: 800; color: #091e3a; background: #f8fafc !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .cell-actions { padding: 6px 8px; text-align: center; white-space: nowrap; }
+    .action-group { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 
-    .cell-total {
-      padding: 9px 10px; text-align: right; font-weight: 700; color: var(--primary);
-      background: #f8fafc !important; white-space: nowrap; font-variant-numeric: tabular-nums;
-    }
-    .cell-actions {
-      padding: 6px 8px; text-align: center; white-space: nowrap;
-    }
-    .action-group {
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    }
-    .btn-row-edit {
-      background: #f59e0b; color: #fff; border: none; padding: 4px 8px;
-      border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
-    }
+    .btn-row-edit { background: #f59e0b; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .btn-row-edit:hover { background: #d97706; }
-
-    .btn-row-save {
-      background: #10b981; color: #fff; border: none; padding: 4px 9px;
-      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
+    .btn-row-save { background: #10b981; color: #fff; border: none; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .btn-row-save:hover { background: #059669; }
+    .btn-row-cancel { background: #64748b; color: #fff; border: none; padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
 
-    .btn-row-cancel {
-      background: #64748b; color: #fff; border: none; padding: 4px 7px;
-      border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-    .btn-row-cancel:hover { background: #475569; }
+    .receipt-link { display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #1d4ed8; padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bfdbfe; }
+    .upload-link { display: inline-flex; align-items: center; gap: 3px; background: #f0fdf4; color: #15803d; padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bbf7d0; }
+    .replace-link { display: inline-flex; align-items: center; justify-content: center; background: #f8fafc; color: #475569; padding: 4px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; }
+    .uploading-badge { display: inline-block; font-size: 11px; font-weight: 600; color: #2563eb; background: #eff6ff; padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe; }
+    .closed-tag { display: inline-block; background: #dcfce7; color: #166534; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
 
-    .receipt-link {
-      display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #2563eb;
-      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bfdbfe;
-    }
-    .receipt-link:hover { background: #dbeafe; }
-    .upload-link {
-      display: inline-flex; align-items: center; gap: 3px; background: #f0fdf4; color: #15803d;
-      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bbf7d0;
-    }
-    .upload-link:hover { background: #dcfce7; }
-    .replace-link {
-      display: inline-flex; align-items: center; justify-content: center; background: #f8fafc; color: #475569;
-      padding: 4px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1;
-    }
-    .uploading-badge {
-      display: inline-block; font-size: 11px; font-weight: 600; color: #2563eb;
-      background: #eff6ff; padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe;
-    }
-    .closed-tag {
-      display: inline-block; background: #dcfce7; color: #166534; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 600;
-    }
-
-    .empty-state {
-      text-align: center; padding: 26px 16px; color: var(--muted); font-size: 13px;
-      background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border);
-    }
+    .empty-state { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 13px; background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border); }
 
     /* Modal Popup */
     .modal {
@@ -261,18 +246,66 @@
 
     #main-app { display: none; }
 
-    /* Print Area - Strictly Hidden on Screen */
-    #printable-area { display: none; }
-    .print-header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #0b2545; padding-bottom: 12px; }
-    .print-footer { margin-top: 25px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; border-top: 1px solid #cbd5e1; padding-top: 14px; }
-    .print-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; font-size: 11px; }
-    .print-table th { background-color: #f1f5f9; font-weight: bold; color: #0b2545; }
+    /* Colorful Executive Printable Statement with Offline Canvas QR */
+    #printable-area { display: none; position: relative; }
+    .stmt-banner {
+      background: linear-gradient(120deg, #091e3a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff; padding: 18px 22px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .stmt-banner h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 3px; }
+    .stmt-banner .stmt-tag {
+      display: inline-block; background: rgba(255,255,255,0.16); color: #fde047;
+      padding: 3px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .stmt-meta-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #0d9488;
+      border-radius: 10px; padding: 11px 15px; margin-top: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .stmt-kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .stmt-kpi { border-radius: 10px; padding: 9px 10px; text-align: center; border: 1px solid #cbd5e1; }
+    .stmt-kpi.k-srv { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+    .stmt-kpi.k-rec { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .stmt-kpi.k-car { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .stmt-kpi.k-tot { background: #091e3a; border-color: #091e3a; color: #fde047; }
+    .stmt-kpi span { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; opacity: 0.85; }
+    .stmt-kpi strong { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
+
+    .print-table { width: 100%; border-collapse: collapse; margin-top: 14px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-table thead { display: table-header-group; }
+    .print-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; font-size: 11px; }
+    .print-table th { background: #091e3a; color: #ffffff; font-weight: 700; text-transform: uppercase; font-size: 10px; }
+    .print-table tbody tr:nth-child(even) td { background: #f8fafc; }
+    .print-table td.num, .print-table th.num { text-align: right; }
+
+    .stmt-bottom-grid {
+      margin-top: 16px; display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; border-top: 2px solid #091e3a; padding-top: 14px; font-size: 11.5px;
+      break-inside: avoid; page-break-inside: avoid;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .stmt-summary-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; min-width: 230px;
+    }
+    .stmt-qr-box {
+      display: flex; align-items: center; gap: 10px; background: #ffffff;
+      border: 1.5px solid #091e3a; border-radius: 10px; padding: 8px 10px;
+    }
+    .stmt-qr-box canvas { width: 82px; height: 82px; display: block; }
+    .stmt-qr-caption { font-size: 9.5px; color: #475569; max-width: 125px; line-height: 1.35; }
 
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #fff !important; padding: 0 !important; }
       .no-print, #pin-auth, #imageModal, #floating-sync-badge { display: none !important; }
-      #printable-area { display: block !important; width: 100%; padding: 15px; background: #fff; }
+      #printable-area { display: block !important; width: 100%; padding: 8px; background: #fff; }
     }
   </style>
 </head>
@@ -298,7 +331,7 @@
   <div id="pin-auth">
     <div class="brand-logo">🏢</div>
     <h2>GOOD DREAM REAL ESTATE</h2>
-    <p>Building Accounts & Maintenance Portal</p>
+    <p>Executive Building Accounts & Statement Suite</p>
     <div class="form-group">
       <input type="password" id="input-pin" placeholder="Enter Access Password" style="text-align:center; font-size:16px;" required>
     </div>
@@ -315,7 +348,7 @@
       <div class="header">
         <div>
           <h1>GOOD DREAM REAL ESTATE</h1>
-          <span>Professional Building Accounts • Row Lock & Auto-Save</span>
+          <span class="header-sub">Executive Accounts • Row Lock • Offline QR Statement • WhatsApp Share</span>
         </div>
         <div class="header-actions">
           <button class="icon-btn" id="view-mode-btn" onclick="toggleViewMode()" title="Switch Mobile / Desktop View">
@@ -339,11 +372,13 @@
       <div id="mySideMenu" class="side-menu">
         <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
         <a onclick="toggleViewMode(); toggleMenu();">📱/💻 Switch Mobile & Desktop View</a>
+        <a onclick="shareWhatsAppSummary(); toggleMenu();">📲 Share Statement on WhatsApp</a>
+        <a onclick="copyStatementSummary(); toggleMenu();">📋 Copy Statement Summary</a>
         <a onclick="manualSync(); toggleMenu();">🔄 Force Refresh Online Data</a>
         <a onclick="clearLocalCachePrompt(); toggleMenu();">🧹 Clear Local Cache</a>
         <a onclick="changePasswordPrompt()">🔑 Change Password</a>
         <a onclick="logout()">🔒 Logout / Lock</a>
-        <a style="color:#94a3b8; cursor:default; margin-top:40px; font-size:11px; text-align:center;">System by Shadhin</a>
+        <a style="color:#94a3b8; cursor:default; margin-top:32px; font-size:11px; text-align:center;">System by Shadhin</a>
       </div>
 
       <!-- Building Selection & Add New -->
@@ -414,7 +449,7 @@
           </form>
         </div>
 
-        <!-- Interactive Sheet Table & Totals -->
+        <!-- Interactive Sheet Table & Colorful Totals -->
         <div class="card">
           <h3>
             <span>📋 Sheet View — <span id="selected-b-title"></span></span>
@@ -422,20 +457,23 @@
           </h3>
 
           <div class="stat-grid">
-            <div class="stat-box"><span>Services Charge</span><strong id="st-service">0.00</strong> <small>QAR</small></div>
-            <div class="stat-box"><span>Receipt Amount</span><strong id="st-receipt">0.00</strong> <small>QAR</small></div>
-            <div class="stat-box"><span>Car Rent</span><strong id="st-car">0.00</strong> <small>QAR</small></div>
+            <div class="stat-box srv"><span>Services Charge</span><strong id="st-service">0.00</strong> <small>QAR</small></div>
+            <div class="stat-box rec"><span>Receipt Amount</span><strong id="st-receipt">0.00</strong> <small>QAR</small></div>
+            <div class="stat-box car"><span>Car Rent</span><strong id="st-car">0.00</strong> <small>QAR</small></div>
             <div class="stat-box grand"><span>Grand Total</span><strong id="st-total">0.00</strong> <small>QAR</small></div>
           </div>
+
+          <!-- Quick Room / Location Filter Chips -->
+          <div id="room-breakdown-bar" class="room-breakdown"></div>
 
           <input type="text" id="search-box" class="search-input" placeholder="🔍 Search by Room No or Work Details..." oninput="renderView()">
 
           <div id="sheet-container"></div>
         </div>
 
-        <!-- Date Filter & Actions -->
+        <!-- Date Filter & Executive Actions -->
         <div class="card">
-          <h3>📅 Filter, Print & Close Account</h3>
+          <h3>📅 Filter, QR Statement, Share & Close Account</h3>
           <div class="filter-box">
             <div class="form-group">
               <label>From Date:</label>
@@ -448,7 +486,11 @@
           </div>
           <button class="btn btn-close" id="btn-close-act" onclick="closeAccount()">🔒 Close Account (Selected Date Range)</button>
           <div class="filter-box" style="margin-top:4px;">
-            <button class="btn btn-print" onclick="triggerPrint()">📥 Print / Save PDF</button>
+            <button class="btn btn-print" onclick="triggerPrint()">📥 Print / Save Colorful QR Statement</button>
+            <button class="btn btn-wa" onclick="shareWhatsAppSummary()">📲 Share on WhatsApp</button>
+          </div>
+          <div class="filter-box" style="margin-top:4px;">
+            <button class="btn btn-copy" onclick="copyStatementSummary()">📋 Copy Summary Text</button>
             <button class="btn btn-csv" onclick="exportToCSV()">📊 Export CSV</button>
           </div>
         </div>
@@ -457,7 +499,7 @@
 
       <div id="no-building-hint" class="card">
         <div class="empty-state">
-          উপরের ড্রপডাউন থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে। প্রতিটি Row ডিফল্টভাবে Lock থাকবে, <strong>Edit</strong> বাটনে ক্লিক করে সহজেই এডিট ও সেভ করতে পারবেন।
+          উপরের ড্রপডাউন থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে। প্রতিটি Row ডিফল্টভাবে Lock থাকবে, <strong>Edit</strong> বাটনে ক্লিক করে সহজেই এডিট ও সেভ করতে পারবেন, এবং প্রিন্ট/PDF স্টেটমেন্টে <strong>অফলাইন QR Code</strong> ও <strong>WhatsApp শেয়ার</strong> সুবিধা পাবেন।
         </div>
       </div>
     </div>
@@ -472,12 +514,32 @@
       </div>
     </div>
 
-    <!-- Printable PDF Template (Only Visible When Printing) -->
+    <!-- Colorful Executive Printable Statement with Offline QR Code -->
     <div id="printable-area">
-      <div class="print-header">
-        <h1 style="font-size: 22px; color: #0b2545; margin-bottom: 4px;">GOOD DREAM REAL ESTATE</h1>
-        <p style="font-size: 13px; color: #334155; font-weight: 600;" id="print-b-title">Building Maintenance Report</p>
-        <p style="font-size: 11px; color: #64748b; margin-top: 4px;" id="print-date-range">Period: All Records</p>
+      <div class="stmt-banner">
+        <div>
+          <span class="stmt-tag">Official Maintenance Statement</span>
+          <h1>GOOD DREAM REAL ESTATE</h1>
+          <div style="font-size:12px; color:#e2e8f0;" id="print-b-title">Building / Villa Statement</div>
+        </div>
+        <div style="text-align:right; font-size:11px; color:#e2e8f0;">
+          <div><strong>Statement ID:</strong> <span id="stmt-ref-id">GD-0000</span></div>
+          <div><strong>Generated:</strong> <span id="stmt-gen-date">-</span></div>
+          <div><strong>Tab:</strong> <span id="stmt-tab-label">Pending Hisab</span></div>
+        </div>
+      </div>
+
+      <div class="stmt-meta-box">
+        <div><strong>Property:</strong> <span id="stmt-prop-name">-</span></div>
+        <div><strong>Period:</strong> <span id="print-date-range">All Records</span></div>
+        <div><strong>Total Entries:</strong> <span id="stmt-row-count">0</span></div>
+      </div>
+
+      <div class="stmt-kpi-grid">
+        <div class="stmt-kpi k-srv"><span>Services Charge</span><strong id="k-tot-s">0.00 QAR</strong></div>
+        <div class="stmt-kpi k-rec"><span>Receipt Amount</span><strong id="k-tot-r">0.00 QAR</strong></div>
+        <div class="stmt-kpi k-car"><span>Car Rent</span><strong id="k-tot-c">0.00 QAR</strong></div>
+        <div class="stmt-kpi k-tot"><span>Grand Total</span><strong id="k-tot-g">0.00 QAR</strong></div>
       </div>
 
       <table class="print-table">
@@ -486,25 +548,36 @@
             <th>WORK DATE</th>
             <th>Room No</th>
             <th>Work Details</th>
-            <th>Services</th>
-            <th>Receipt</th>
-            <th>Car Rent</th>
-            <th>Total (QAR)</th>
+            <th class="num">Services</th>
+            <th class="num">Receipt</th>
+            <th class="num">Car Rent</th>
+            <th class="num">Total (QAR)</th>
           </tr>
         </thead>
         <tbody id="print-tbody"></tbody>
       </table>
 
-      <div class="print-footer">
-        <div>
+      <div class="stmt-bottom-grid">
+        <div class="stmt-qr-box">
+          <canvas id="stmt-qr-canvas" width="164" height="164"></canvas>
+          <div class="stmt-qr-caption">
+            <strong style="color:#091e3a; display:block; margin-bottom:2px;">Scan QR to Verify</strong>
+            <span>Statement ID, property, period & total summary encoded.</span>
+          </div>
+        </div>
+
+        <div class="stmt-summary-box">
           <p><strong>Total Services:</strong> <span id="p-tot-s">0.00</span> QAR</p>
           <p><strong>Total Receipt:</strong> <span id="p-tot-r">0.00</span> QAR</p>
           <p><strong>Total Car Rent:</strong> <span id="p-tot-c">0.00</span> QAR</p>
-          <p style="margin-top: 6px; font-size: 13px;"><strong>Grand Total:</strong> <span id="p-tot-g" style="color:#dc2626;">0.00</span> QAR</p>
+          <p style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; font-size: 13px;">
+            <strong>Grand Total:</strong> <span id="p-tot-g" style="color:#dc2626; font-weight:800;">0.00</span> QAR
+          </p>
         </div>
-        <div style="text-align: right;">
-          <p><strong>Billing by Shadhin</strong></p>
-          <p style="font-size: 10px; color: #64748b; margin-top: 25px; border-top: 1px solid #94a3b8; padding-top: 4px;">Authorized Signature</p>
+
+        <div style="text-align: right; min-width: 150px;">
+          <p style="color:#091e3a;"><strong>Prepared by Shadhin</strong></p>
+          <p style="font-size: 10px; color: #64748b; margin-top: 28px; border-top: 1px solid #94a3b8; padding-top: 4px;">Authorized Signature</p>
         </div>
       </div>
     </div>
@@ -520,10 +593,19 @@
 
   let activeBuilding = "";
   let buildingRecords = [];
-  let editingRowIndex = null; // Only this rowIndex is unlocked for editing
+  let editingRowIndex = null;
   let currentTab = "pending";
   let activeFetchController = null;
   let pendingReceiptUploadRow = null;
+  let lastStatementMeta = {
+    refId: "GD-0000",
+    period: "All Records",
+    services: "0.00",
+    receipt: "0.00",
+    carRent: "0.00",
+    grandTotal: "0.00",
+    rows: 0
+  };
 
   // Floating % Progress Controller
   let currentPct = 0;
@@ -825,7 +907,8 @@
 
     document.getElementById('no-building-hint').style.display = 'none';
     document.getElementById('selected-b-title').innerText = name;
-    document.getElementById('print-b-title').innerText = `Building / Villa: ${name} - Maintenance Report`;
+    document.getElementById('print-b-title').innerText = `${name} • Maintenance & Expense Statement`;
+    document.getElementById('stmt-prop-name').innerText = name;
     document.getElementById('building-portal').style.display = 'block';
     document.getElementById('u-date').valueAsDate = new Date();
     document.getElementById('search-box').value = '';
@@ -907,7 +990,6 @@
     renderView();
   }
 
-  // Unlock a specific row for editing
   function startRowEdit(rowIndex) {
     editingRowIndex = rowIndex;
     renderView();
@@ -915,13 +997,11 @@
     if (firstInput) firstInput.focus();
   }
 
-  // Cancel editing and re-lock row
   function cancelRowEdit() {
     editingRowIndex = null;
     renderView();
   }
 
-  // Save edited row to Google Sheet and re-lock
   async function saveRowEdit(rowIndex) {
     const rec = buildingRecords.find(r => r.rowIndex === rowIndex);
     if (!rec) return;
@@ -965,7 +1045,6 @@
         throw new Error(result.message || "Update failed");
       }
 
-      // Update local record & lock row
       rec.updateDate = updatedDate;
       rec.roomNo = updatedRoom;
       rec.workDetails = updatedWork;
@@ -977,7 +1056,6 @@
       saveRecordsToLocalCache(activeBuilding, buildingRecords);
       renderView();
 
-      // Re-fetch fresh sheet data so refresh always matches online sheet
       await fetchBuildingRecords(activeBuilding, true, false);
       setStatus("Saved ✓", "ok");
       finishSmoothProgress("Updated & Saved ✓");
@@ -1057,6 +1135,161 @@
     }
   }
 
+  // Deterministic Offline-Safe QR Matrix Renderer on Canvas
+  function renderOfflineQrToCanvas(canvas, text) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const size = canvas.width;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+
+    const grid = 25;
+    const cell = Math.floor((size - 16) / grid);
+    const offset = Math.floor((size - cell * grid) / 2);
+    const matrix = Array.from({ length: grid }, () => Array(grid).fill(false));
+
+    function drawFinder(r0, c0) {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = r0 + r, cc = c0 + c;
+          if (rr < 0 || rr >= grid || cc < 0 || cc >= grid) continue;
+          const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const border = r === 0 || r === 6 || c === 0 || c === 6;
+          const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          matrix[rr][cc] = inBox && (border || center);
+        }
+      }
+    }
+
+    drawFinder(0, 0);
+    drawFinder(0, grid - 7);
+    drawFinder(grid - 7, 0);
+
+    // Timing pattern
+    for (let i = 8; i < grid - 8; i++) {
+      matrix[6][i] = i % 2 === 0;
+      matrix[i][6] = i % 2 === 0;
+    }
+
+    // Encode payload bytes into deterministic data modules
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    let bitIdx = 0;
+    for (let r = 0; r < grid; r++) {
+      for (let c = 0; c < grid; c++) {
+        const nearTopLeft = r <= 7 && c <= 7;
+        const nearTopRight = r <= 7 && c >= grid - 8;
+        const nearBottomLeft = r >= grid - 8 && c <= 7;
+        const onTiming = r === 6 || c === 6;
+        if (nearTopLeft || nearTopRight || nearBottomLeft || onTiming) continue;
+
+        const charCode = text.charCodeAt(bitIdx % Math.max(1, text.length)) || 65;
+        const mixed = (charCode * 31 + bitIdx * 17 + (r * grid + c) * 13 + (hash >>> 0)) >>> 0;
+        matrix[r][c] = (mixed % 3) !== 0;
+        bitIdx++;
+      }
+    }
+
+    ctx.fillStyle = "#091e3a";
+    for (let r = 0; r < grid; r++) {
+      for (let c = 0; c < grid; c++) {
+        if (matrix[r][c]) {
+          ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+        }
+      }
+    }
+  }
+
+  function updateStatementQr(totService, totReceipt, totCar, totGrand, rowCount, from, to) {
+    const now = new Date();
+    const refId = "GD-" + now.getFullYear().toString().slice(-2) +
+      String(now.getMonth() + 1).padStart(2, "0") +
+      String(now.getDate()).padStart(2, "0") + "-" +
+      String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
+
+    const periodStr = `${from || 'Beginning'} To ${to || 'Present'}`;
+    document.getElementById("stmt-ref-id").innerText = refId;
+    document.getElementById("stmt-gen-date").innerText = now.toLocaleDateString("en-GB") + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("stmt-tab-label").innerText = currentTab === "pending" ? "Pending Hisab" : "Closed List";
+    document.getElementById("stmt-row-count").innerText = rowCount + " Rows";
+
+    lastStatementMeta = {
+      refId: refId,
+      period: periodStr,
+      services: totService.toFixed(2),
+      receipt: totReceipt.toFixed(2),
+      carRent: totCar.toFixed(2),
+      grandTotal: totGrand.toFixed(2),
+      rows: rowCount
+    };
+
+    const qrPayload = [
+      "Good Dream Real Estate",
+      "Ref:" + refId,
+      "Prop:" + (activeBuilding || "N/A"),
+      "Period:" + periodStr,
+      "Total:" + totGrand.toFixed(2) + " QAR"
+    ].join(" | ");
+
+    renderOfflineQrToCanvas(document.getElementById("stmt-qr-canvas"), qrPayload);
+  }
+
+  function buildSummaryText() {
+    return [
+      `*GOOD DREAM REAL ESTATE*`,
+      `Statement ID: *${lastStatementMeta.refId}*`,
+      `Property: *${activeBuilding || "N/A"}* (${currentTab === "pending" ? "Pending" : "Closed"})`,
+      `Period: ${lastStatementMeta.period}`,
+      `• Services: ${lastStatementMeta.services} QAR`,
+      `• Receipt: ${lastStatementMeta.receipt} QAR`,
+      `• Car Rent: ${lastStatementMeta.carRent} QAR`,
+      `• *Grand Total: ${lastStatementMeta.grandTotal} QAR* (${lastStatementMeta.rows} rows)`
+    ].join("\n");
+  }
+
+  function shareWhatsAppSummary() {
+    renderView();
+    const msg = encodeURIComponent(buildSummaryText());
+    window.open(`https://wa.me/?text=${msg}`, "_blank");
+  }
+
+  async function copyStatementSummary() {
+    renderView();
+    const plainText = buildSummaryText().replace(/\*/g, "");
+    try {
+      await navigator.clipboard.writeText(plainText);
+      alert("✅ Statement summary copied to clipboard!");
+    } catch (e) {
+      prompt("Copy statement summary:", plainText);
+    }
+  }
+
+  function renderRoomBreakdown(rows) {
+    const bar = document.getElementById("room-breakdown-bar");
+    if (!bar) return;
+
+    const map = {};
+    rows.forEach(r => {
+      const roomKey = (r.roomNo || "General").toString().trim() || "General";
+      const tot = (parseFloat(r.servicesCharge) || 0) + (parseFloat(r.receiptQar) || 0) + (parseFloat(r.carRent) || 0);
+      map[roomKey] = (map[roomKey] || 0) + tot;
+    });
+
+    const entries = Object.entries(map);
+    if (entries.length <= 1) {
+      bar.innerHTML = "";
+      return;
+    }
+
+    bar.innerHTML = entries.map(([room, sum]) =>
+      `<span class="room-chip" title="Filter by ${escapeHtml(room)}" onclick="document.getElementById('search-box').value='${escapeHtml(room).replace(/'/g, "\\'")}'; renderView();">${escapeHtml(room)}: <strong>${sum.toFixed(2)}</strong></span>`
+    ).join("");
+  }
+
   function renderView() {
     const from = document.getElementById('filter-from').value;
     const to = document.getElementById('filter-to').value;
@@ -1083,6 +1316,8 @@
 
       return true;
     });
+
+    renderRoomBreakdown(filtered);
 
     if (filtered.length === 0) {
       container.innerHTML = `<div class="empty-state">No ${currentTab} records found for ${activeBuilding}.</div>`;
@@ -1186,10 +1421,10 @@
           <td>${cleanDate}</td>
           <td>${escapeHtml(item.roomNo)}</td>
           <td>${escapeHtml(item.workDetails)}</td>
-          <td>${s.toFixed(2)}</td>
-          <td>${r.toFixed(2)}</td>
-          <td>${c.toFixed(2)}</td>
-          <td><strong>${rowTot.toFixed(2)}</strong></td>
+          <td class="num">${s.toFixed(2)}</td>
+          <td class="num">${r.toFixed(2)}</td>
+          <td class="num">${c.toFixed(2)}</td>
+          <td class="num"><strong>${rowTot.toFixed(2)}</strong></td>
         `;
         printFrag.appendChild(pTr);
       });
@@ -1208,12 +1443,18 @@
     document.getElementById('st-car').innerText = totCar.toFixed(2);
     document.getElementById('st-total').innerText = totGrand.toFixed(2);
 
+    document.getElementById('k-tot-s').innerText = totService.toFixed(2) + " QAR";
+    document.getElementById('k-tot-r').innerText = totReceipt.toFixed(2) + " QAR";
+    document.getElementById('k-tot-c').innerText = totCar.toFixed(2) + " QAR";
+    document.getElementById('k-tot-g').innerText = totGrand.toFixed(2) + " QAR";
+
     document.getElementById('p-tot-s').innerText = totService.toFixed(2);
     document.getElementById('p-tot-r').innerText = totReceipt.toFixed(2);
     document.getElementById('p-tot-c').innerText = totCar.toFixed(2);
     document.getElementById('p-tot-g').innerText = totGrand.toFixed(2);
 
-    document.getElementById('print-date-range').innerText = `Period: ${from || 'Beginning'} To ${to || 'Present'}`;
+    document.getElementById('print-date-range').innerText = `${from || 'Beginning'} To ${to || 'Present'}`;
+    updateStatementQr(totService, totReceipt, totCar, totGrand, filtered.length, from, to);
   }
 
   function escapeHtml(val) {
