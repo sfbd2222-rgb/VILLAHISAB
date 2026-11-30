@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Dream Real Estate - Sheet Accounts</title>
+  <title>Good Dream Real Estate - Accounts Portal</title>
   <style>
     :root {
       --primary: #0b2545;
@@ -21,63 +21,37 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
-    body { background-color: var(--bg); padding: 12px; color: var(--text); line-height: 1.45; }
-    .container { max-width: 980px; margin: 0 auto; }
+    body { background-color: var(--bg); padding: 14px; color: var(--text); line-height: 1.45; }
+
+    /* Desktop Professional Default Container */
+    .container { max-width: 1180px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    /* Forced Mobile View Mode on Any Screen */
+    body.force-mobile .container { max-width: 440px; }
+    body.force-mobile .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    body.force-mobile .header h1 { font-size: 14.5px; }
+    body.force-mobile .header span { display: none; }
 
     /* Floating Percentage Sync Badge */
     #floating-sync-badge {
-      display: none;
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 3000;
-      background: #0b2545;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(11, 37, 69, 0.28);
-      border: 1px solid rgba(255,255,255,0.16);
-      min-width: 175px;
-      animation: floatIn 0.2s ease-out;
+      display: none; position: fixed; bottom: 18px; right: 18px; z-index: 3000;
+      background: #0b2545; color: #fff; padding: 10px 14px; border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(11, 37, 69, 0.28); border: 1px solid rgba(255,255,255,0.16);
+      min-width: 175px; animation: floatIn 0.2s ease-out;
     }
     @keyframes floatIn {
       from { transform: translateY(12px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
-    .sync-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      gap: 10px;
-    }
-    .sync-pct-text {
-      color: #34d399;
-      font-variant-numeric: tabular-nums;
-      font-size: 13px;
-    }
-    .sync-bar-bg {
-      width: 100%;
-      height: 5px;
-      background: rgba(255,255,255,0.18);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .sync-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #10b981);
-      border-radius: 999px;
-      transition: width 0.16s ease-out;
-    }
+    .sync-top-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; gap: 10px; }
+    .sync-pct-text { color: #34d399; font-variant-numeric: tabular-nums; font-size: 13px; }
+    .sync-bar-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+    .sync-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); border-radius: 999px; transition: width 0.16s ease-out; }
 
     /* Auth Screen */
     #pin-auth {
-      max-width: 440px; margin: 55px auto 0;
-      background: var(--card-bg); padding: 38px 24px; border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(11, 37, 69, 0.08); text-align: center; border: 1px solid #e2e8f0;
+      max-width: 430px; margin: 60px auto 0; background: var(--card-bg); padding: 38px 24px;
+      border-radius: 20px; box-shadow: 0 15px 35px rgba(11, 37, 69, 0.08); text-align: center; border: 1px solid #e2e8f0;
     }
     .brand-logo {
       width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -93,16 +67,17 @@
       color: #fff; padding: 15px 20px; border-radius: 16px; margin-bottom: 14px;
       box-shadow: 0 8px 20px rgba(11, 37, 69, 0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .header h1 { font-size: 16.5px; font-weight: 700; }
-    .header span { font-size: 11px; opacity: 0.85; display: block; }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    .header span { font-size: 11.5px; opacity: 0.85; display: block; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .icon-btn {
-      background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 13.5px;
-      height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; transition: 0.2s;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 600;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.12); color: #fff;
+      font-size: 12.5px; height: 36px; padding: 0 11px; border-radius: 10px; cursor: pointer; transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 600; white-space: nowrap;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.25); }
+    .icon-btn.active-mode { background: #10b981; border-color: #34d399; color: #fff; }
     .icon-btn.syncing svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
@@ -116,20 +91,15 @@
     .side-menu .close-btn { position: absolute; top: 15px; right: 20px; font-size: 26px; border: none; }
 
     /* Cards */
-    .card { background: var(--card-bg); padding: 16px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
-    .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 12px; color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .card { background: var(--card-bg); padding: 18px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .status-pill {
       font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
-      background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;
-      font-variant-numeric: tabular-nums;
+      background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-variant-numeric: tabular-nums;
     }
-    .status-pill.updating {
-      background: #eff6ff; color: #2563eb; border-color: #bfdbfe;
-    }
-    .status-pill.error {
-      background: #fef2f2; color: #dc2626; border-color: #fecaca;
-    }
+    .status-pill.updating { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
+    .status-pill.error { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
 
     /* Forms & Inputs */
     .form-group { margin-bottom: 10px; text-align: left; }
@@ -150,21 +120,21 @@
     .btn-fingerprint { background: #0284c7; margin-top: 10px; }
 
     .filter-box { display: flex; gap: 10px; flex-wrap: wrap; }
-    .filter-box .form-group { flex: 1; min-width: 120px; }
+    .filter-box .form-group { flex: 1; min-width: 130px; }
 
     /* Tabs */
     .tab-menu { display: flex; gap: 8px; margin-bottom: 14px; background: #e2e8f0; padding: 5px; border-radius: 12px; }
-    .tab-btn { flex: 1; padding: 9.5px; border: none; background: transparent; color: #475569; font-weight: 700; border-radius: 9px; cursor: pointer; font-size: 13px; }
+    .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #475569; font-weight: 700; border-radius: 9px; cursor: pointer; font-size: 13px; }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
     /* Stats Grid */
-    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (max-width: 600px) {
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 650px) {
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .stat-box { background: #f8fafc; padding: 10px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
+    .stat-box { background: #f8fafc; padding: 11px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
     .stat-box span { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 2px; }
-    .stat-box strong { font-size: 15px; color: var(--primary); }
+    .stat-box strong { font-size: 16px; color: var(--primary); }
     .stat-box.grand { background: #fef2f2; border-color: #fecaca; }
     .stat-box.grand strong { color: #dc2626; }
 
@@ -175,115 +145,96 @@
     }
     .search-input:focus { border-color: var(--secondary); background: #fff; }
 
-    /* Interactive Spreadsheet Table */
+    /* Professional Spreadsheet Table (Locked by default, Unlocked per row on Edit click) */
     .sheet-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
+      width: 100%; overflow-x: auto; border: 1px solid var(--border);
+      border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.02);
     }
     .sheet-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 750px;
-      font-size: 13px;
+      width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px;
     }
     .sheet-table th {
-      background: #0b2545;
-      color: #fff;
-      font-weight: 600;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      padding: 10px 8px;
-      text-align: left;
-      border-right: 1px solid rgba(255,255,255,0.15);
-      white-space: nowrap;
+      background: #0b2545; color: #fff; font-weight: 600; font-size: 11.5px;
+      text-transform: uppercase; letter-spacing: 0.3px; padding: 11px 9px;
+      text-align: left; border-right: 1px solid rgba(255,255,255,0.14); white-space: nowrap;
     }
     .sheet-table td {
-      border-bottom: 1px solid #e2e8f0;
-      border-right: 1px solid #e2e8f0;
-      padding: 0;
-      vertical-align: middle;
-      background: #fff;
+      border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;
+      padding: 0; vertical-align: middle; background: #fff;
     }
-    .sheet-table tr:hover td {
-      background: #f8fafc;
+
+    /* Locked Row Styling */
+    .sheet-table tr.row-locked td { background: #ffffff; }
+    .sheet-table tr.row-locked:hover td { background: #f8fafc; }
+
+    /* Unlocked / Editing Row Styling */
+    .sheet-table tr.row-editing td { background: #fffbeb !important; }
+    .sheet-table tr.row-editing .cell-edit-input {
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      border-radius: 6px;
+      margin: 3px 4px;
+      width: calc(100% - 8px);
+      padding: 6px 7px;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
     }
-    .cell-input {
-      width: 100%;
-      border: 2px solid transparent;
-      background: transparent;
-      padding: 9px 8px;
+
+    .cell-locked-text {
+      padding: 9px 9px;
       font-size: 13px;
       color: var(--text);
-      outline: none;
-      transition: background 0.15s, border-color 0.15s;
+      display: block;
+      user-select: text;
     }
-    .cell-input:hover {
-      background: #f1f5f9;
+    .cell-locked-text.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cell-edit-input {
+      width: 100%; border: none; background: transparent; padding: 9px 9px;
+      font-size: 13px; color: var(--text); outline: none;
     }
-    .cell-input:focus {
-      background: #fff;
-      border-color: #2563eb;
-      box-shadow: inset 0 0 0 1px #2563eb;
-    }
-    .cell-input.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-    .cell-input.saving {
-      background: #eff6ff !important;
-      border-color: #60a5fa !important;
-    }
-    .cell-input.saved {
-      background: #ecfdf5 !important;
-      border-color: #34d399 !important;
-    }
-    .cell-input.err {
-      background: #fef2f2 !important;
-      border-color: #f87171 !important;
-    }
-    .cell-readonly {
-      padding: 9px 8px;
-      font-size: 13px;
-      color: var(--text);
-    }
+    .cell-edit-input.num { text-align: right; font-variant-numeric: tabular-nums; }
+
     .cell-total {
-      padding: 9px 10px;
-      text-align: right;
-      font-weight: 700;
-      color: var(--primary);
-      background: #f8fafc !important;
-      white-space: nowrap;
+      padding: 9px 10px; text-align: right; font-weight: 700; color: var(--primary);
+      background: #f8fafc !important; white-space: nowrap; font-variant-numeric: tabular-nums;
     }
-    .cell-receipt {
-      padding: 6px 8px;
-      text-align: center;
-      white-space: nowrap;
+    .cell-actions {
+      padding: 6px 8px; text-align: center; white-space: nowrap;
     }
-    .bill-actions {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+    .action-group {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
+    .btn-row-edit {
+      background: #f59e0b; color: #fff; border: none; padding: 4px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .btn-row-edit:hover { background: #d97706; }
+
+    .btn-row-save {
+      background: #10b981; color: #fff; border: none; padding: 4px 9px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .btn-row-save:hover { background: #059669; }
+
+    .btn-row-cancel {
+      background: #64748b; color: #fff; border: none; padding: 4px 7px;
+      border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .btn-row-cancel:hover { background: #475569; }
+
     .receipt-link {
       display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #2563eb;
-      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bfdbfe;
+      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bfdbfe;
     }
     .receipt-link:hover { background: #dbeafe; }
     .upload-link {
       display: inline-flex; align-items: center; gap: 3px; background: #f0fdf4; color: #15803d;
-      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bbf7d0;
+      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #bbf7d0;
     }
     .upload-link:hover { background: #dcfce7; }
     .replace-link {
       display: inline-flex; align-items: center; justify-content: center; background: #f8fafc; color: #475569;
       padding: 4px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1;
     }
-    .replace-link:hover { background: #e2e8f0; }
     .uploading-badge {
       display: inline-block; font-size: 11px; font-weight: 600; color: #2563eb;
       background: #eff6ff; padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe;
@@ -364,9 +315,13 @@
       <div class="header">
         <div>
           <h1>GOOD DREAM REAL ESTATE</h1>
-          <span>Click Any Cell to Edit & Auto-Save Online</span>
+          <span>Professional Building Accounts • Row Lock & Auto-Save</span>
         </div>
         <div class="header-actions">
+          <button class="icon-btn" id="view-mode-btn" onclick="toggleViewMode()" title="Switch Mobile / Desktop View">
+            <span id="view-mode-icon">📱</span>
+            <span id="view-mode-text">Mobile View</span>
+          </button>
           <button class="icon-btn" id="sync-btn" onclick="manualSync()" title="Sync Latest Online Data">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -383,6 +338,7 @@
       <!-- Slide-out Side Menu -->
       <div id="mySideMenu" class="side-menu">
         <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a onclick="toggleViewMode(); toggleMenu();">📱/💻 Switch Mobile & Desktop View</a>
         <a onclick="manualSync(); toggleMenu();">🔄 Force Refresh Online Data</a>
         <a onclick="clearLocalCachePrompt(); toggleMenu();">🧹 Clear Local Cache</a>
         <a onclick="changePasswordPrompt()">🔑 Change Password</a>
@@ -462,7 +418,7 @@
         <div class="card">
           <h3>
             <span>📋 Sheet View — <span id="selected-b-title"></span></span>
-            <span style="font-size:11px; color:var(--muted); font-weight:500;">ঘরে ক্লিক করে এডিট করুন • BILL কলাম থেকে রিসিপ্ট আপলোড করুন</span>
+            <span style="font-size:11px; color:var(--muted); font-weight:500;">Row ডিফল্ট 🔒 Lock • Edit বাটনে ক্লিক করে এডিট ও Save করুন</span>
           </h3>
 
           <div class="stat-grid">
@@ -501,7 +457,7 @@
 
       <div id="no-building-hint" class="card">
         <div class="empty-state">
-          উপরের ড্রপডাউন থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে এবং যেকোনো ঘরে ক্লিক করেই এডিট ও রিসিপ্ট আপলোড করতে পারবেন।
+          উপরের ড্রপডাউন থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে। প্রতিটি Row ডিফল্টভাবে Lock থাকবে, <strong>Edit</strong> বাটনে ক্লিক করে সহজেই এডিট ও সেভ করতে পারবেন।
         </div>
       </div>
     </div>
@@ -557,12 +513,14 @@
 </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVX-TRhGLBjTqZoyFFoH-qsKSoh-3XPIP73iINlGHIqsjO3xxNT88IxFjGdpsinA/exec";
-  const CACHE_BUILDINGS_KEY = "gd_cache_buildings_v2";
-  const CACHE_LAST_BUILDING_KEY = "gd_last_selected_building_v2";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUZAa0EbpdYFgkE8zbil1JaG1yWQVHCPp3sJepq5b6j8SPKOwivC979Ic9XdPH-Hs/exec";
+  const CACHE_BUILDINGS_KEY = "gd_cache_buildings_v3";
+  const CACHE_LAST_BUILDING_KEY = "gd_last_selected_building_v3";
+  const VIEW_MODE_KEY = "gd_view_mode_v1";
 
   let activeBuilding = "";
   let buildingRecords = [];
+  let editingRowIndex = null; // Only this rowIndex is unlocked for editing
   let currentTab = "pending";
   let activeFetchController = null;
   let pendingReceiptUploadRow = null;
@@ -592,16 +550,16 @@
     if (btnText) btnText.innerText = currentPct < 100 ? currentPct + "%" : "Sync";
   }
 
-  function startSmoothProgress(startAt = 12, labelText = "Syncing...") {
+  function startSmoothProgress(startAt = 15, labelText = "Syncing...") {
     stopSmoothProgress();
     setFloatingProgress(startAt, labelText);
 
     pctTimer = setInterval(() => {
       if (currentPct < 90) {
-        const step = currentPct < 45 ? 9 : currentPct < 75 ? 5 : 2;
+        const step = currentPct < 45 ? 10 : currentPct < 75 ? 6 : 2;
         setFloatingProgress(currentPct + step, labelText);
       }
-    }, 180);
+    }, 160);
   }
 
   function finishSmoothProgress(labelText = "Synced ✓") {
@@ -613,7 +571,7 @@
       if (badge) badge.style.display = "none";
       if (btnText) btnText.innerText = "Sync";
       currentPct = 0;
-    }, 700);
+    }, 650);
   }
 
   function stopSmoothProgress() {
@@ -623,8 +581,25 @@
     }
   }
 
+  function applyViewMode(mode) {
+    const isMobileMode = mode === "mobile";
+    document.body.classList.toggle("force-mobile", isMobileMode);
+    const btn = document.getElementById("view-mode-btn");
+    const icon = document.getElementById("view-mode-icon");
+    const text = document.getElementById("view-mode-text");
+    if (btn) btn.classList.toggle("active-mode", isMobileMode);
+    if (icon) icon.innerText = isMobileMode ? "💻" : "📱";
+    if (text) text.innerText = isMobileMode ? "Desktop View" : "Mobile View";
+    localStorage.setItem(VIEW_MODE_KEY, mode);
+  }
+
+  function toggleViewMode() {
+    const current = localStorage.getItem(VIEW_MODE_KEY) || (window.innerWidth <= 640 ? "mobile" : "desktop");
+    applyViewMode(current === "mobile" ? "desktop" : "mobile");
+  }
+
   function getBuildingCacheKey(bName) {
-    return "gd_cache_records_v2_" + encodeURIComponent(bName);
+    return "gd_cache_records_v3_" + encodeURIComponent(bName);
   }
 
   function setStatus(text, type = "ok") {
@@ -641,7 +616,7 @@
     }
   }
 
-  async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -655,16 +630,13 @@
   }
 
   window.onload = function() {
+    const savedMode = localStorage.getItem(VIEW_MODE_KEY) || (window.innerWidth <= 640 ? "mobile" : "desktop");
+    applyViewMode(savedMode);
+
     if (localStorage.getItem("gd_app_authenticated") === "true") {
       enterApp();
     }
   };
-
-  document.addEventListener("visibilitychange", function() {
-    if (!document.hidden && localStorage.getItem("gd_app_authenticated") === "true" && activeBuilding) {
-      fetchBuildingRecords(activeBuilding, false, true);
-    }
-  });
 
   function enterApp() {
     document.getElementById('pin-auth').style.display = 'none';
@@ -681,9 +653,9 @@
     }
 
     if (savedBuilding) {
-      openBuildingPage(savedBuilding, false);
+      openBuildingPage(savedBuilding, true);
     } else {
-      fetchBuildingsList(false, true);
+      fetchBuildingsList(true, true);
     }
   }
 
@@ -772,11 +744,11 @@
     });
   }
 
-  async function fetchBuildingsList(forceRefresh = false, showFloat = false) {
+  async function fetchBuildingsList(forceRefresh = true, showFloat = false) {
     try {
       setStatus("Syncing...", "updating");
       if (showFloat) startSmoothProgress(15, "Loading Buildings...");
-      const url = `${SCRIPT_URL}?action=get_buildings${forceRefresh ? "&refresh=1" : ""}`;
+      const url = `${SCRIPT_URL}?action=get_buildings${forceRefresh ? "&refresh=1" : ""}&t=${Date.now()}`;
       const res = await fetchWithTimeout(url);
       const bList = await res.json();
       if (Array.isArray(bList)) {
@@ -792,25 +764,27 @@
   }
 
   async function manualSync() {
-    startSmoothProgress(10, activeBuilding ? `Syncing ${activeBuilding}...` : "Syncing Buildings...");
+    editingRowIndex = null;
+    startSmoothProgress(12, activeBuilding ? `Syncing ${activeBuilding}...` : "Syncing Buildings...");
     await fetchBuildingsList(true, false);
     setFloatingProgress(55, activeBuilding ? `Fetching ${activeBuilding}...` : "Finalizing...");
     if (activeBuilding) {
       await fetchBuildingRecords(activeBuilding, true, false);
     }
-    finishSmoothProgress("Sync Complete ✓");
+    finishSmoothProgress("100% Synced ✓");
   }
 
   function onBuildingSelect() {
     const val = document.getElementById('building-select').value;
     if (!val) {
       activeBuilding = "";
+      editingRowIndex = null;
       localStorage.removeItem(CACHE_LAST_BUILDING_KEY);
       document.getElementById('building-portal').style.display = 'none';
       document.getElementById('no-building-hint').style.display = 'block';
       return;
     }
-    openBuildingPage(val, false);
+    openBuildingPage(val, true);
   }
 
   async function addBuilding() {
@@ -844,8 +818,9 @@
     }
   }
 
-  function openBuildingPage(name, forceRefresh = false) {
+  function openBuildingPage(name, forceRefresh = true) {
     activeBuilding = name;
+    editingRowIndex = null;
     localStorage.setItem(CACHE_LAST_BUILDING_KEY, name);
 
     document.getElementById('no-building-hint').style.display = 'none';
@@ -871,7 +846,7 @@
     fetchBuildingRecords(name, forceRefresh, true);
   }
 
-  async function fetchBuildingRecords(name, forceRefresh = false, showFloat = true) {
+  async function fetchBuildingRecords(name, forceRefresh = true, showFloat = true) {
     if (!name) return;
 
     if (activeFetchController) {
@@ -883,10 +858,10 @@
     setStatus("Updating...", "updating");
     if (showFloat) startSmoothProgress(18, `Syncing ${name}...`);
 
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const url = `${SCRIPT_URL}?building=${encodeURIComponent(name)}${forceRefresh ? "&refresh=1" : ""}`;
+      const url = `${SCRIPT_URL}?building=${encodeURIComponent(name)}${forceRefresh ? "&refresh=1" : ""}&t=${Date.now()}`;
       const res = await fetch(url, { signal: controller.signal });
       clearTimeout(timeoutId);
 
@@ -924,6 +899,7 @@
 
   function switchTab(tab) {
     currentTab = tab;
+    editingRowIndex = null;
     document.getElementById('tab-pending-btn').classList.toggle('active', tab === 'pending');
     document.getElementById('tab-closed-btn').classList.toggle('active', tab === 'closed');
     document.getElementById('add-form-card').style.display = tab === 'pending' ? 'block' : 'none';
@@ -931,118 +907,94 @@
     renderView();
   }
 
-  function recalcTotalsOnly() {
-    const from = document.getElementById('filter-from').value;
-    const to = document.getElementById('filter-to').value;
-    const searchQuery = document.getElementById('search-box').value.toLowerCase().trim();
-
-    let totService = 0, totReceipt = 0, totCar = 0, totGrand = 0;
-
-    buildingRecords.forEach(item => {
-      let isClosed = item.closeDate && item.closeDate.toString().trim() !== "";
-      if (currentTab === 'pending' && isClosed) return;
-      if (currentTab === 'closed' && !isClosed) return;
-
-      let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
-      if (from && cleanDate < from) return;
-      if (to && cleanDate > to) return;
-
-      if (searchQuery) {
-        const roomMatch = item.roomNo && item.roomNo.toString().toLowerCase().includes(searchQuery);
-        const workMatch = item.workDetails && item.workDetails.toString().toLowerCase().includes(searchQuery);
-        if (!roomMatch && !workMatch) return;
-      }
-
-      const s = parseFloat(item.servicesCharge) || 0;
-      const r = parseFloat(item.receiptQar) || 0;
-      const c = parseFloat(item.carRent) || 0;
-      totService += s;
-      totReceipt += r;
-      totCar += c;
-      totGrand += (s + r + c);
-    });
-
-    document.getElementById('st-service').innerText = totService.toFixed(2);
-    document.getElementById('st-receipt').innerText = totReceipt.toFixed(2);
-    document.getElementById('st-car').innerText = totCar.toFixed(2);
-    document.getElementById('st-total').innerText = totGrand.toFixed(2);
-
-    document.getElementById('p-tot-s').innerText = totService.toFixed(2);
-    document.getElementById('p-tot-r').innerText = totReceipt.toFixed(2);
-    document.getElementById('p-tot-c').innerText = totCar.toFixed(2);
-    document.getElementById('p-tot-g').innerText = totGrand.toFixed(2);
+  // Unlock a specific row for editing
+  function startRowEdit(rowIndex) {
+    editingRowIndex = rowIndex;
+    renderView();
+    const firstInput = document.getElementById(`edit-room-${rowIndex}`);
+    if (firstInput) firstInput.focus();
   }
 
-  // Inline Cell Auto-Save Handler
-  async function handleCellAutoSave(inputEl, rowIndex, field) {
+  // Cancel editing and re-lock row
+  function cancelRowEdit() {
+    editingRowIndex = null;
+    renderView();
+  }
+
+  // Save edited row to Google Sheet and re-lock
+  async function saveRowEdit(rowIndex) {
     const rec = buildingRecords.find(r => r.rowIndex === rowIndex);
     if (!rec) return;
 
-    let newVal = inputEl.value;
-    let oldVal = rec[field] !== undefined && rec[field] !== null ? rec[field].toString() : "";
+    const dateEl = document.getElementById(`edit-date-${rowIndex}`);
+    const roomEl = document.getElementById(`edit-room-${rowIndex}`);
+    const workEl = document.getElementById(`edit-work-${rowIndex}`);
+    const servEl = document.getElementById(`edit-serv-${rowIndex}`);
+    const recEl  = document.getElementById(`edit-rec-${rowIndex}`);
+    const carEl  = document.getElementById(`edit-car-${rowIndex}`);
 
-    if (field === "servicesCharge" || field === "receiptQar" || field === "carRent") {
-      const numNew = parseFloat(newVal) || 0;
-      const numOld = parseFloat(oldVal) || 0;
-      if (numNew === numOld) return;
-      rec[field] = numNew;
-      newVal = numNew;
-    } else {
-      newVal = newVal.trim();
-      if (newVal === oldVal.trim()) return;
-      rec[field] = newVal;
-    }
+    const updatedDate = dateEl ? dateEl.value : rec.updateDate;
+    const updatedRoom = roomEl ? roomEl.value.trim() : rec.roomNo;
+    const updatedWork = workEl ? workEl.value.trim() : rec.workDetails;
+    const updatedServ = servEl ? (parseFloat(servEl.value) || 0) : 0;
+    const updatedRec  = recEl  ? (parseFloat(recEl.value) || 0)  : 0;
+    const updatedCar  = carEl  ? (parseFloat(carEl.value) || 0)  : 0;
 
-    const tr = inputEl.closest("tr");
-    if (tr) {
-      const rowTotalCell = tr.querySelector(".cell-total");
-      if (rowTotalCell) {
-        const rowTot = (parseFloat(rec.servicesCharge) || 0) + (parseFloat(rec.receiptQar) || 0) + (parseFloat(rec.carRent) || 0);
-        rowTotalCell.innerText = rowTot.toFixed(2);
-      }
-    }
-    recalcTotalsOnly();
-    saveRecordsToLocalCache(activeBuilding, buildingRecords);
-
-    inputEl.classList.remove("saved", "err");
-    inputEl.classList.add("saving");
-    setStatus("Saving...", "updating");
-    startSmoothProgress(25, "Auto-Saving...");
+    setStatus("Saving Row...", "updating");
+    startSmoothProgress(25, "Saving Row...");
 
     try {
       const res = await fetchWithTimeout(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({
-          action: "update_cell",
+          action: "update_row",
           building: activeBuilding,
           rowIndex: rowIndex,
-          field: field,
-          value: newVal
+          updateDate: updatedDate,
+          roomNo: updatedRoom,
+          workDetails: updatedWork,
+          servicesCharge: updatedServ,
+          receiptQar: updatedRec,
+          carRent: updatedCar
         })
-      });
+      }, 20000);
+
       const result = await res.json();
-      if (result.status === "success") {
-        inputEl.classList.remove("saving");
-        inputEl.classList.add("saved");
-        setStatus("Saved ✓", "ok");
-        finishSmoothProgress("Saved ✓");
-        setTimeout(() => inputEl.classList.remove("saved"), 1400);
-      } else {
-        throw new Error("Save failed");
+      if (result.status !== "success") {
+        throw new Error(result.message || "Update failed");
       }
-    } catch (e) {
-      inputEl.classList.remove("saving");
-      inputEl.classList.add("err");
-      setStatus("Save Error!", "error");
+
+      // Update local record & lock row
+      rec.updateDate = updatedDate;
+      rec.roomNo = updatedRoom;
+      rec.workDetails = updatedWork;
+      rec.servicesCharge = updatedServ;
+      rec.receiptQar = updatedRec;
+      rec.carRent = updatedCar;
+
+      editingRowIndex = null;
+      saveRecordsToLocalCache(activeBuilding, buildingRecords);
+      renderView();
+
+      // Re-fetch fresh sheet data so refresh always matches online sheet
+      await fetchBuildingRecords(activeBuilding, true, false);
+      setStatus("Saved ✓", "ok");
+      finishSmoothProgress("Updated & Saved ✓");
+    } catch (err) {
       stopSmoothProgress();
+      setStatus("Save Failed!", "error");
+      alert("❌ Row update failed! Please check your connection and try again.");
     }
   }
 
-  function handleCellKeyDown(e, inputEl) {
+  function handleEditKeyDown(e, rowIndex) {
     if (e.key === "Enter") {
       e.preventDefault();
-      inputEl.blur();
+      saveRowEdit(rowIndex);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      cancelRowEdit();
     }
   }
 
@@ -1087,9 +1039,10 @@
       if (result.status === "success" && result.receiptImg) {
         rec.receiptImg = result.receiptImg;
         saveRecordsToLocalCache(activeBuilding, buildingRecords);
+        renderView();
+        await fetchBuildingRecords(activeBuilding, true, false);
         setStatus("Bill Saved ✓", "ok");
         finishSmoothProgress("Bill Uploaded ✓");
-        renderView();
       } else {
         throw new Error(result.message || "Upload failed");
       }
@@ -1143,14 +1096,14 @@
       table.innerHTML = `
         <thead>
           <tr>
-            <th style="width:125px;">Work Date</th>
-            <th style="width:110px;">Room No</th>
+            <th style="width:128px;">Work Date</th>
+            <th style="width:115px;">Room No</th>
             <th>Work Details</th>
-            <th style="width:90px; text-align:right;">Services</th>
-            <th style="width:90px; text-align:right;">Receipt</th>
-            <th style="width:90px; text-align:right;">Car Rent</th>
-            <th style="width:95px; text-align:right;">Total (QAR)</th>
-            <th style="width:105px; text-align:center;">${currentTab === 'pending' ? 'Bill' : 'Status'}</th>
+            <th style="width:88px; text-align:right;">Services</th>
+            <th style="width:88px; text-align:right;">Receipt</th>
+            <th style="width:88px; text-align:right;">Car Rent</th>
+            <th style="width:96px; text-align:right;">Total (QAR)</th>
+            <th style="width:145px; text-align:center;">${currentTab === 'pending' ? 'Bill & Edit' : 'Status'}</th>
           </tr>
         </thead>
       `;
@@ -1167,40 +1120,62 @@
         totService += s; totReceipt += r; totCar += c; totGrand += rowTot;
 
         let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
+        const isRowEditing = currentTab === 'pending' && editingRowIndex === item.rowIndex;
 
-        let pendingBillHtml = item.receiptImg
-          ? `<div class="bill-actions">
-               <span class="receipt-link" onclick="viewReceipt('${item.receiptImg}')">🖼️ View</span>
-               <span class="replace-link" title="Change Receipt" onclick="triggerRowReceiptUpload(${item.rowIndex})">🔄</span>
-             </div>`
-          : `<span class="upload-link" onclick="triggerRowReceiptUpload(${item.rowIndex})">📤 Upload</span>`;
+        let billControls = item.receiptImg
+          ? `<span class="receipt-link" onclick="viewReceipt('${item.receiptImg}')">🖼️ View</span>
+             ${currentTab === 'pending' ? `<span class="replace-link" title="Change Receipt" onclick="triggerRowReceiptUpload(${item.rowIndex})">🔄</span>` : ''}`
+          : `${currentTab === 'pending' ? `<span class="upload-link" onclick="triggerRowReceiptUpload(${item.rowIndex})">📤 Upload</span>` : `<span style="color:#94a3b8; font-size:11px;">—</span>`}`;
 
         const tr = document.createElement('tr');
 
         if (currentTab === 'pending') {
-          tr.innerHTML = `
-            <td><input type="date" class="cell-input" value="${cleanDate}" onchange="handleCellAutoSave(this, ${item.rowIndex}, 'updateDate')"></td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(item.roomNo)}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'roomNo')" onkeydown="handleCellKeyDown(event, this)"></td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(item.workDetails)}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'workDetails')" onkeydown="handleCellKeyDown(event, this)"></td>
-            <td><input type="number" step="0.01" class="cell-input num" value="${s}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'servicesCharge')" onkeydown="handleCellKeyDown(event, this)"></td>
-            <td><input type="number" step="0.01" class="cell-input num" value="${r}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'receiptQar')" onkeydown="handleCellKeyDown(event, this)"></td>
-            <td><input type="number" step="0.01" class="cell-input num" value="${c}" onblur="handleCellAutoSave(this, ${item.rowIndex}, 'carRent')" onkeydown="handleCellKeyDown(event, this)"></td>
-            <td class="cell-total">${rowTot.toFixed(2)}</td>
-            <td class="cell-receipt" id="bill-cell-${item.rowIndex}">${pendingBillHtml}</td>
-          `;
+          if (isRowEditing) {
+            tr.className = 'row-editing';
+            tr.innerHTML = `
+              <td><input type="date" id="edit-date-${item.rowIndex}" class="cell-edit-input" value="${cleanDate}" onkeydown="handleEditKeyDown(event, ${item.rowIndex})"></td>
+              <td><input type="text" id="edit-room-${item.rowIndex}" class="cell-edit-input" value="${escapeHtml(item.roomNo)}" onkeydown="handleEditKeyDown(event, ${item.rowIndex})"></td>
+              <td><input type="text" id="edit-work-${item.rowIndex}" class="cell-edit-input" value="${escapeHtml(item.workDetails)}" onkeydown="handleEditKeyDown(event, ${item.rowIndex})"></td>
+              <td><input type="number" step="0.01" id="edit-serv-${item.rowIndex}" class="cell-edit-input num" value="${s}" onkeydown="handleEditKeyDown(event, ${item.rowIndex})"></td>
+              <td><input type="number" step="0.01" id="edit-rec-${item.rowIndex}" class="cell-edit-input num" value="${r}" onkeydown="handleEditKeyDown(event, ${item.rowIndex})"></td>
+              <td><input type="number" step="0.01" id="edit-car-${item.rowIndex}" class="cell-edit-input num" value="${c}" onkeydown="handleEditKeyDown(event, ${item.rowIndex})"></td>
+              <td class="cell-total">${rowTot.toFixed(2)}</td>
+              <td class="cell-actions" id="bill-cell-${item.rowIndex}">
+                <div class="action-group">
+                  <button type="button" class="btn-row-save" onclick="saveRowEdit(${item.rowIndex})">💾 Save</button>
+                  <button type="button" class="btn-row-cancel" onclick="cancelRowEdit()">✕</button>
+                </div>
+              </td>
+            `;
+          } else {
+            tr.className = 'row-locked';
+            tr.innerHTML = `
+              <td><span class="cell-locked-text">${cleanDate}</span></td>
+              <td><span class="cell-locked-text">${escapeHtml(item.roomNo)}</span></td>
+              <td><span class="cell-locked-text">${escapeHtml(item.workDetails)}</span></td>
+              <td><span class="cell-locked-text num">${s.toFixed(2)}</span></td>
+              <td><span class="cell-locked-text num">${r.toFixed(2)}</span></td>
+              <td><span class="cell-locked-text num">${c.toFixed(2)}</span></td>
+              <td class="cell-total">${rowTot.toFixed(2)}</td>
+              <td class="cell-actions" id="bill-cell-${item.rowIndex}">
+                <div class="action-group">
+                  ${billControls}
+                  <button type="button" class="btn-row-edit" title="Unlock Row to Edit" onclick="startRowEdit(${item.rowIndex})">✏️ Edit</button>
+                </div>
+              </td>
+            `;
+          }
         } else {
-          let closedBillHtml = item.receiptImg
-            ? `<span class="receipt-link" onclick="viewReceipt('${item.receiptImg}')">🖼️ View</span>`
-            : '';
+          tr.className = 'row-locked';
           tr.innerHTML = `
-            <td class="cell-readonly">${cleanDate}</td>
-            <td class="cell-readonly">${escapeHtml(item.roomNo)}</td>
-            <td class="cell-readonly">${escapeHtml(item.workDetails)}</td>
-            <td class="cell-readonly" style="text-align:right;">${s.toFixed(2)}</td>
-            <td class="cell-readonly" style="text-align:right;">${r.toFixed(2)}</td>
-            <td class="cell-readonly" style="text-align:right;">${c.toFixed(2)}</td>
+            <td><span class="cell-locked-text">${cleanDate}</span></td>
+            <td><span class="cell-locked-text">${escapeHtml(item.roomNo)}</span></td>
+            <td><span class="cell-locked-text">${escapeHtml(item.workDetails)}</span></td>
+            <td><span class="cell-locked-text num">${s.toFixed(2)}</span></td>
+            <td><span class="cell-locked-text num">${r.toFixed(2)}</span></td>
+            <td><span class="cell-locked-text num">${c.toFixed(2)}</span></td>
             <td class="cell-total">${rowTot.toFixed(2)}</td>
-            <td class="cell-receipt"><span class="closed-tag">${item.closeDate}</span> ${closedBillHtml}</td>
+            <td class="cell-actions"><span class="closed-tag">${item.closeDate}</span> ${billControls}</td>
           `;
         }
 
