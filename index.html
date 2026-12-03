@@ -23,21 +23,23 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
     body {
       background: radial-gradient(circle at top right, #dce7f3 0%, var(--bg) 55%, #e2e8f0 100%);
-      padding: 16px; color: var(--text); line-height: 1.45; min-height: 100vh;
+      padding: 0 14px 28px; color: var(--text); line-height: 1.45; min-height: 100vh;
     }
 
     /* Desktop Executive Default Container */
-    .container { max-width: 1220px; margin: 0 auto; transition: max-width 0.22s ease; }
+    .container { max-width: 1240px; margin: 0 auto; transition: max-width 0.22s ease; }
 
     /* Forced Mobile View Mode on Any Screen */
     body.force-mobile .container { max-width: 440px; }
     body.force-mobile .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
-    body.force-mobile .header h1 { font-size: 14.5px; }
+    body.force-mobile .header h1 { font-size: 14px; }
     body.force-mobile .header-sub { display: none; }
+    body.force-mobile .top-lock-villa-bar { flex-direction: column; align-items: stretch; }
+    body.force-mobile .toolbar-row { flex-direction: column; align-items: stretch; }
 
     /* Floating Percentage Sync Badge */
     #floating-sync-badge {
-      display: none; position: fixed; bottom: 18px; right: 18px; z-index: 3000;
+      display: none; position: fixed; bottom: 18px; right: 18px; z-index: 4000;
       background: linear-gradient(135deg, #091e3a, #1e3a8a); color: #fff;
       padding: 11px 15px; border-radius: 14px;
       box-shadow: 0 12px 28px rgba(9, 30, 58, 0.32); border: 1px solid rgba(255,255,255,0.2);
@@ -51,6 +53,16 @@
     .sync-pct-text { color: #5eead4; font-variant-numeric: tabular-nums; font-size: 13px; }
     .sync-bar-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
     .sync-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #2dd4bf); border-radius: 999px; transition: width 0.16s ease-out; }
+
+    /* Toast Notification */
+    #toast-msg {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; z-index: 4500; opacity: 0; pointer-events: none;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3); border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.25s ease;
+    }
+    #toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Auth Screen */
     #pin-auth {
@@ -66,20 +78,110 @@
     #pin-auth h2 { color: var(--primary); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
     #pin-auth p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
 
-    /* Corporate Header */
-    .header {
-      background: linear-gradient(125deg, #091e3a 0%, #134074 58%, #0f766e 100%);
-      color: #fff; padding: 17px 22px; border-radius: 18px; margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(9, 30, 58, 0.2); display: flex; justify-content: space-between;
-      align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,0.14);
+    /* LOCKED / STICKY TOP HEADER + VILLA SELECTOR DOCK */
+    .sticky-top-dock {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      background: linear-gradient(180deg, rgba(226, 236, 247, 0.96) 75%, rgba(226, 236, 247, 0) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .header h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
-    .header-sub { font-size: 11.5px; color: #cbd5e1; display: block; margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .header-shell {
+      background: linear-gradient(125deg, #091e3a 0%, #134074 58%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(9, 30, 58, 0.22);
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-brand { display: flex; align-items: center; gap: 11px; }
+    .header-badge-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+    }
+    .header h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.3px; }
+    .header-sub { font-size: 11px; color: #cbd5e1; display: block; margin-top: 1px; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* Locked Villa Selector Bar inside Sticky Header */
+    .top-lock-villa-bar {
+      background: rgba(6, 18, 38, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .villa-select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .villa-label-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #99f6e4;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .villa-header-select {
+      flex: 1;
+      max-width: 380px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: #ffffff;
+      color: #091e3a;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .villa-header-select:focus { border-color: #2dd4bf; box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25); }
+
+    .villa-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-mini-villa {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .btn-mini-villa:hover { background: rgba(255,255,255,0.26); }
 
     .icon-btn {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); color: #fff;
-      font-size: 12.5px; height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; transition: 0.2s;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      font-size: 12px; height: 34px; padding: 0 11px; border-radius: 10px; cursor: pointer; transition: 0.2s;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 600; white-space: nowrap;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
@@ -89,8 +191,8 @@
 
     /* Side Menu */
     .side-menu {
-      height: 100%; width: 0; position: fixed; z-index: 1000; top: 0; right: 0;
-      background-color: var(--primary); overflow-x: hidden; transition: 0.3s ease; padding-top: 65px; box-shadow: -8px 0 25px rgba(0,0,0,0.25);
+      height: 100%; width: 0; position: fixed; z-index: 2500; top: 0; right: 0;
+      background-color: var(--primary); overflow-x: hidden; transition: 0.3s ease; padding-top: 65px; box-shadow: -8px 0 25px rgba(0,0,0,0.3);
     }
     .side-menu a { padding: 14px 24px; text-decoration: none; font-size: 14px; color: #f8fafc; display: block; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
     .side-menu a:hover { background-color: var(--secondary); }
@@ -98,7 +200,7 @@
 
     /* Cards */
     .card {
-      background: var(--card-bg); padding: 18px 20px; border-radius: 18px; margin-bottom: 16px;
+      background: var(--card-bg); padding: 18px 20px; border-radius: 18px; margin-bottom: 14px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0;
     }
     .card h3 {
@@ -108,11 +210,12 @@
     }
 
     .status-pill {
-      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 20px;
-      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-variant-numeric: tabular-nums;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+      background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.35);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
     }
-    .status-pill.updating { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-    .status-pill.error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .status-pill.updating { background: rgba(59, 130, 246, 0.25); color: #93c5fd; border-color: rgba(147, 197, 253, 0.4); }
+    .status-pill.error { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(252, 165, 165, 0.4); }
 
     /* Forms & Inputs */
     .form-group { margin-bottom: 10px; text-align: left; }
@@ -121,7 +224,7 @@
       width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
       font-size: 13.5px; outline: none; background: #f8fafc; color: var(--text); transition: 0.15s;
     }
-    .form-group input:focus, .form-group select:focus { border-color: #1d4ed8; background: #fff; box-shadow: 0 0 0 3px rgba(29,78,216,0.08); }
+    .form-group input:focus, .form-group select:focus { border-color: #1d4ed8; background: #fff; box-shadow: 0 0 0 3px rgba(29,78,216,0.1); }
 
     /* Buttons */
     .btn {
@@ -139,12 +242,54 @@
     .btn-copy { background: linear-gradient(135deg, #475569, #334155); margin-top: 6px; box-shadow: 0 4px 10px rgba(71, 85, 105, 0.2); }
     .btn-fingerprint { background: linear-gradient(135deg, #0284c7, #0369a1); margin-top: 10px; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2); }
 
+    /* Highlighted Add New Bill Button */
+    .btn-open-bill-modal {
+      background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-open-bill-modal:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.36);
+      filter: brightness(1.05);
+    }
+
     .filter-box { display: flex; gap: 10px; flex-wrap: wrap; }
     .filter-box .form-group { flex: 1; min-width: 130px; }
 
+    /* Top Control Toolbar (Tabs + New Bill Button) */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
     /* Tabs */
-    .tab-menu { display: flex; gap: 8px; margin-bottom: 14px; background: #dbe4ee; padding: 5px; border-radius: 13px; }
-    .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #334155; font-weight: 700; border-radius: 10px; cursor: pointer; font-size: 13px; transition: 0.15s; }
+    .tab-menu {
+      display: flex;
+      gap: 6px;
+      background: #dbe4ee;
+      padding: 5px;
+      border-radius: 13px;
+      flex: 1;
+      min-width: 250px;
+    }
+    .tab-btn { flex: 1; padding: 9px 12px; border: none; background: transparent; color: #334155; font-weight: 700; border-radius: 10px; cursor: pointer; font-size: 13px; transition: 0.15s; }
     .tab-btn.active { background: linear-gradient(135deg, #091e3a, #134074); color: #fff; box-shadow: 0 4px 10px rgba(9, 30, 58, 0.2); }
 
     /* Colorful Stats Grid */
@@ -152,7 +297,8 @@
     @media (max-width: 650px) {
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .stat-box { padding: 12px; border-radius: 14px; text-align: center; border: 1px solid #e2e8f0; background: #f8fafc; }
+    .stat-box { padding: 12px; border-radius: 14px; text-align: center; border: 1px solid #e2e8f0; background: #f8fafc; transition: transform 0.15s; }
+    .stat-box:hover { transform: translateY(-2px); }
     .stat-box.srv { background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
     .stat-box.srv strong { color: #1d4ed8; }
     .stat-box.rec { background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; }
@@ -164,11 +310,11 @@
     .stat-box.grand strong { color: #fde047; }
     .stat-box.grand small { color: #e0e7ff; }
     .stat-box span { font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 3px; letter-spacing: 0.4px; }
-    .stat-box strong { font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-box strong { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     /* Room Breakdown Chips */
     .room-breakdown {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center;
     }
     .room-chip {
       background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
@@ -176,23 +322,46 @@
       cursor: pointer; transition: 0.15s;
     }
     .room-chip:hover { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; }
+    .room-chip.active-chip { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
 
-    /* Search Box */
-    .search-input {
-      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
-      font-size: 13px; margin-bottom: 12px; background: #f8fafc; outline: none;
+    /* Search & Quick Filter Bar */
+    .search-bar-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
     }
-    .search-input:focus { border-color: #1d4ed8; background: #fff; }
+    .search-input {
+      flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 13px; background: #f8fafc; outline: none;
+    }
+    .search-input:focus { border-color: #1d4ed8; background: #fff; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08); }
+    .btn-clear-search {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f1f5f9;
+      color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; display: none;
+    }
+    .btn-clear-search:hover { background: #e2e8f0; }
+
+    /* Quick Date Chips */
+    .quick-date-chips {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .q-chip {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .q-chip:hover { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
 
     /* Spreadsheet Table */
     .sheet-wrapper {
-      width: 100%; overflow-x: auto; border: 1px solid var(--border);
+      width: 100%; overflow-x: auto; max-height: 62vh; border: 1px solid var(--border);
       border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .sheet-table {
       width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px;
     }
-    .sheet-table th {
+    .sheet-table thead th {
+      position: sticky; top: 0; z-index: 10;
       background: linear-gradient(180deg, #091e3a 0%, #134074 100%); color: #fff; font-weight: 600; font-size: 11.5px;
       text-transform: uppercase; letter-spacing: 0.35px; padding: 11px 9px;
       text-align: left; border-right: 1px solid rgba(255,255,255,0.14); white-space: nowrap;
@@ -209,6 +378,11 @@
       background: #ffffff; border: 1.5px solid #2563eb; border-radius: 6px;
       margin: 3px 4px; width: calc(100% - 8px); padding: 6px 7px;
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+    .sheet-table tfoot td {
+      position: sticky; bottom: 0; z-index: 9;
+      background: #f1f5f9; font-weight: 800; color: #091e3a;
+      padding: 10px 9px; border-top: 2px solid #94a3b8; font-size: 12.5px;
     }
 
     .cell-locked-text { padding: 9px 9px; font-size: 13px; color: var(--text); display: block; }
@@ -231,11 +405,107 @@
     .uploading-badge { display: inline-block; font-size: 11px; font-weight: 600; color: #2563eb; background: #eff6ff; padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe; }
     .closed-tag { display: inline-block; background: #dcfce7; color: #166534; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
 
-    .empty-state { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 13px; background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border); }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border); }
 
-    /* Modal Popup */
+    /* POPUP MODALS (Add New Bill & Add New Villa & Image Viewer) */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      inset: 0;
+      background: rgba(9, 30, 58, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeOverlay 0.18s ease-out;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup-dialog {
+      background: #ffffff;
+      width: 100%;
+      max-width: 580px;
+      border-radius: 20px;
+      box-shadow: 0 25px 55px rgba(9, 30, 58, 0.35);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      animation: popScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popScale {
+      from { transform: scale(0.92) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .popup-header {
+      background: linear-gradient(125deg, #091e3a 0%, #134074 65%, #0f766e 100%);
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .popup-header h4 { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .popup-sub-villa {
+      font-size: 11px; color: #99f6e4; font-weight: 600; display: block; margin-top: 2px;
+    }
+    .popup-close-btn {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+    .popup-close-btn:hover { background: rgba(255,255,255,0.3); }
+
+    .popup-body { padding: 18px 20px; max-height: 82vh; overflow-y: auto; }
+
+    .live-bill-preview {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 8px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+    .live-bill-preview strong { font-size: 16px; color: #091e3a; font-variant-numeric: tabular-nums; }
+
+    .popup-footer-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn-cancel-modal {
+      flex: 0.45;
+      padding: 11px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel-modal:hover { background: #e2e8f0; }
+
+    /* Image Modal Popup */
     .modal {
-      display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
+      display: none; position: fixed; z-index: 3500; left: 0; top: 0; width: 100%; height: 100%;
       background-color: rgba(15, 23, 42, 0.92); backdrop-filter: blur(4px);
       flex-direction: column; align-items: center; justify-content: center; padding: 20px;
     }
@@ -304,7 +574,7 @@
 
     @media print {
       body { background: #fff !important; padding: 0 !important; }
-      .no-print, #pin-auth, #imageModal, #floating-sync-badge { display: none !important; }
+      .no-print, .sticky-top-dock, #pin-auth, #imageModal, #addBillModal, #addVillaModal, #floating-sync-badge, #toast-msg { display: none !important; }
       #printable-area { display: block !important; width: 100%; padding: 8px; background: #fff; }
     }
   </style>
@@ -322,6 +592,9 @@
   </div>
 </div>
 
+<!-- Toast Feedback -->
+<div id="toast-msg"></div>
+
 <div class="container">
 
   <!-- Hidden file input for inline row receipt upload -->
@@ -333,7 +606,7 @@
     <h2>GOOD DREAM REAL ESTATE</h2>
     <p>Executive Building Accounts & Statement Suite</p>
     <div class="form-group">
-      <input type="password" id="input-pin" placeholder="Enter Access Password" style="text-align:center; font-size:16px;" required>
+      <input type="password" id="input-pin" placeholder="Enter Access Password" style="text-align:center; font-size:16px;" onkeydown="if(event.key==='Enter') verifyPin()" required>
     </div>
     <button class="btn" onclick="verifyPin()">LOGIN WITH PASSWORD</button>
     <button class="btn btn-fingerprint" onclick="verifyFingerprint()">🔓 LOGIN WITH FINGERPRINT</button>
@@ -344,33 +617,56 @@
   <div id="main-app">
     <div class="no-print">
 
-      <!-- Header -->
-      <div class="header">
-        <div>
-          <h1>GOOD DREAM REAL ESTATE</h1>
-          <span class="header-sub">Executive Accounts • Row Lock • Offline QR Statement • WhatsApp Share</span>
-        </div>
-        <div class="header-actions">
-          <button class="icon-btn" id="view-mode-btn" onclick="toggleViewMode()" title="Switch Mobile / Desktop View">
-            <span id="view-mode-icon">📱</span>
-            <span id="view-mode-text">Mobile View</span>
-          </button>
-          <button class="icon-btn" id="sync-btn" onclick="manualSync()" title="Sync Latest Online Data">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-              <path d="M16 16h5v5"></path>
-            </svg>
-            <span id="sync-btn-text">Sync</span>
-          </button>
-          <button class="icon-btn" onclick="toggleMenu()">☰</button>
+      <!-- LOCKED / STICKY HEADER + VILLA SELECTOR BAR -->
+      <div class="sticky-top-dock">
+        <div class="header-shell">
+          <div class="header">
+            <div class="header-brand">
+              <div class="header-badge-icon">🏢</div>
+              <div>
+                <h1>GOOD DREAM REAL ESTATE</h1>
+                <span class="header-sub">Executive Accounts • Locked Villa Bar • Popup Bill Entry</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" id="view-mode-btn" onclick="toggleViewMode()" title="Switch Mobile / Desktop View">
+                <span id="view-mode-icon">📱</span>
+                <span id="view-mode-text">Mobile View</span>
+              </button>
+              <button class="icon-btn" id="sync-btn" onclick="manualSync()" title="Sync Latest Online Data">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+                <span id="sync-btn-text">Sync</span>
+              </button>
+              <button class="icon-btn" onclick="toggleMenu()">☰</button>
+            </div>
+          </div>
+
+          <!-- Locked Villa / Building Selector Strip -->
+          <div class="top-lock-villa-bar">
+            <div class="villa-select-group">
+              <span class="villa-label-tag">🔒 Villa / Building:</span>
+              <select id="building-select" class="villa-header-select" onchange="onBuildingSelect()">
+                <option value="">-- Select a Building / Villa --</option>
+              </select>
+            </div>
+            <div class="villa-bar-right">
+              <button type="button" class="btn-mini-villa" onclick="openAddVillaModal()">+ New Villa</button>
+              <span id="sync-status" class="status-pill">Online Ready</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Slide-out Side Menu -->
       <div id="mySideMenu" class="side-menu">
         <a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()">&times;</a>
+        <a onclick="openAddBillModal(); toggleMenu();">➕ Add New Bill / Row</a>
+        <a onclick="openAddVillaModal(); toggleMenu();">🏢 Add New Building / Villa</a>
         <a onclick="toggleViewMode(); toggleMenu();">📱/💻 Switch Mobile & Desktop View</a>
         <a onclick="shareWhatsAppSummary(); toggleMenu();">📲 Share Statement on WhatsApp</a>
         <a onclick="copyStatementSummary(); toggleMenu();">📋 Copy Statement Summary</a>
@@ -381,78 +677,25 @@
         <a style="color:#94a3b8; cursor:default; margin-top:32px; font-size:11px; text-align:center;">System by Shadhin</a>
       </div>
 
-      <!-- Building Selection & Add New -->
-      <div class="card" id="building-control-card">
-        <h3>
-          <span>🏢 Building / Villa Page</span>
-          <span id="sync-status" class="status-pill">Online Ready</span>
-        </h3>
-        <div class="form-group">
-          <label>Select Building / Villa to Open Sheet:</label>
-          <select id="building-select" onchange="onBuildingSelect()">
-            <option value="">-- Select a Building / Villa --</option>
-          </select>
-        </div>
-        <div class="filter-box" style="margin-top:8px;">
-          <input type="text" id="new-b-name" placeholder="Add New Building / Villa Name" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:10px; font-size:13px;">
-          <button class="btn btn-add" style="width:auto; padding:0 18px;" onclick="addBuilding()">+ Add</button>
-        </div>
-      </div>
-
       <!-- Selected Building Page -->
-      <div id="building-portal" style="display:none;">
+      <div id="building-portal" style="display:none; margin-top: 6px;">
 
-        <div class="tab-menu">
-          <button class="tab-btn active" id="tab-pending-btn" onclick="switchTab('pending')">📊 Pending Hisab</button>
-          <button class="tab-btn" id="tab-closed-btn" onclick="switchTab('closed')">🔒 Closed List</button>
-        </div>
-
-        <!-- Add New Record Form -->
-        <div class="card" id="add-form-card">
-          <h3>➕ Add New Maintenance Row</h3>
-          <form id="record-form">
-            <div class="filter-box">
-              <div class="form-group">
-                <label>WORK DATE</label>
-                <input type="date" id="u-date" required>
-              </div>
-              <div class="form-group">
-                <label>Room No</label>
-                <input type="text" id="u-room" placeholder="e.g. 102" required>
-              </div>
-              <div class="form-group" style="flex:2;">
-                <label>Work Details</label>
-                <input type="text" id="u-work" placeholder="Describe maintenance work..." required>
-              </div>
-            </div>
-
-            <div class="filter-box">
-              <div class="form-group">
-                <label>SERVICES (QAR)</label>
-                <input type="number" step="0.01" id="u-service" value="0">
-              </div>
-              <div class="form-group">
-                <label>RECEIPT (QAR)</label>
-                <input type="number" step="0.01" id="u-receipt" value="0">
-              </div>
-              <div class="form-group">
-                <label>CAR RENT (QAR)</label>
-                <input type="number" step="0.01" id="u-car" value="0">
-              </div>
-              <div class="form-group">
-                <label>Receipt Photo</label>
-                <input type="file" id="u-receipt-file" accept="image/*">
-              </div>
-            </div>
-
-            <button type="submit" class="btn" id="save-btn">+ Add Row to Sheet</button>
-          </form>
+        <!-- Top Toolbar: Tabs + Popup New Bill Button -->
+        <div class="toolbar-row">
+          <div class="tab-menu">
+            <button class="tab-btn active" id="tab-pending-btn" onclick="switchTab('pending')">📊 Pending Hisab</button>
+            <button class="tab-btn" id="tab-closed-btn" onclick="switchTab('closed')">🔒 Closed List</button>
+          </div>
+          <button type="button" class="btn-open-bill-modal" id="open-bill-modal-btn" onclick="openAddBillModal()" title="Shortcut: Alt + N">
+            <span>➕</span>
+            <span>Add New Bill / Row</span>
+          </button>
         </div>
 
         <!-- Interactive Sheet Table & Colorful Totals -->
         <div class="card">
           <h3>
-            <span>📋 Sheet View — <span id="selected-b-title"></span></span>
+            <span>📋 Sheet View — <span id="selected-b-title" style="color:#0d9488;"></span></span>
             <span style="font-size:11px; color:var(--muted); font-weight:500;">Row ডিফল্ট 🔒 Lock • Edit বাটনে ক্লিক করে এডিট ও Save করুন</span>
           </h3>
 
@@ -466,7 +709,10 @@
           <!-- Quick Room / Location Filter Chips -->
           <div id="room-breakdown-bar" class="room-breakdown"></div>
 
-          <input type="text" id="search-box" class="search-input" placeholder="🔍 Search by Room No or Work Details..." oninput="renderView()">
+          <div class="search-bar-wrap">
+            <input type="text" id="search-box" class="search-input" placeholder="🔍 Search by Room No or Work Details..." oninput="renderView()">
+            <button type="button" id="clear-search-btn" class="btn-clear-search" onclick="clearSearchFilter()">✕ Reset</button>
+          </div>
 
           <div id="sheet-container"></div>
         </div>
@@ -474,6 +720,11 @@
         <!-- Date Filter & Executive Actions -->
         <div class="card">
           <h3>📅 Filter, QR Statement, Share & Close Account</h3>
+          <div class="quick-date-chips">
+            <button type="button" class="q-chip" onclick="applyQuickDateFilter('all')">All Dates</button>
+            <button type="button" class="q-chip" onclick="applyQuickDateFilter('this_month')">This Month</button>
+            <button type="button" class="q-chip" onclick="applyQuickDateFilter('last_30')">Last 30 Days</button>
+          </div>
           <div class="filter-box">
             <div class="form-group">
               <label>From Date:</label>
@@ -497,9 +748,94 @@
 
       </div>
 
-      <div id="no-building-hint" class="card">
+      <div id="no-building-hint" class="card" style="margin-top: 8px;">
         <div class="empty-state">
-          উপরের ড্রপডাউন থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে। প্রতিটি Row ডিফল্টভাবে Lock থাকবে, <strong>Edit</strong> বাটনে ক্লিক করে সহজেই এডিট ও সেভ করতে পারবেন, এবং প্রিন্ট/PDF স্টেটমেন্টে <strong>অফলাইন QR Code</strong> ও <strong>WhatsApp শেয়ার</strong> সুবিধা পাবেন।
+          ওপরের লক করা হেডার থেকে যেকোনো একটি <strong>Building / Villa</strong> সিলেক্ট করুন—শুধু সেই বিল্ডিংয়ের শিট ওপেন হবে। এরপর <strong>➕ Add New Bill / Row</strong> বাটনে ক্লিক করে পপআপ ফর্মে নতুন বিল যোগ করতে পারবেন।
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP MODAL 1: ADD NEW BILL / MAINTENANCE ROW -->
+    <div id="addBillModal" class="popup-overlay" onclick="closeAddBillModal(event)">
+      <div class="popup-dialog" onclick="event.stopPropagation()">
+        <div class="popup-header">
+          <div>
+            <h4>➕ Add New Bill / Maintenance Row</h4>
+            <span class="popup-sub-villa">Building / Villa: <strong id="modal-villa-name">-</strong></span>
+          </div>
+          <button type="button" class="popup-close-btn" onclick="closeAddBillModal()">&times;</button>
+        </div>
+        <div class="popup-body">
+          <form id="record-form">
+            <div class="filter-box">
+              <div class="form-group">
+                <label>WORK DATE</label>
+                <input type="date" id="u-date" required>
+              </div>
+              <div class="form-group">
+                <label>Room No</label>
+                <input type="text" id="u-room" placeholder="e.g. 102" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Work Details</label>
+              <input type="text" id="u-work" placeholder="Describe maintenance work or bill details..." required>
+            </div>
+
+            <div class="filter-box">
+              <div class="form-group">
+                <label>SERVICES (QAR)</label>
+                <input type="number" step="0.01" id="u-service" value="0" oninput="updateLiveBillTotal()">
+              </div>
+              <div class="form-group">
+                <label>RECEIPT (QAR)</label>
+                <input type="number" step="0.01" id="u-receipt" value="0" oninput="updateLiveBillTotal()">
+              </div>
+              <div class="form-group">
+                <label>CAR RENT (QAR)</label>
+                <input type="number" step="0.01" id="u-car" value="0" oninput="updateLiveBillTotal()">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Receipt Photo (Optional)</label>
+              <input type="file" id="u-receipt-file" accept="image/*">
+            </div>
+
+            <div class="live-bill-preview">
+              <span>New Row Total Amount:</span>
+              <strong id="modal-live-total">0.00 QAR</strong>
+            </div>
+
+            <div class="popup-footer-btns">
+              <button type="button" class="btn-cancel-modal" onclick="closeAddBillModal()">Cancel</button>
+              <button type="submit" class="btn" id="save-btn" style="flex:1;">✅ Save & Add Row</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP MODAL 2: ADD NEW BUILDING / VILLA -->
+    <div id="addVillaModal" class="popup-overlay" onclick="closeAddVillaModal(event)">
+      <div class="popup-dialog" style="max-width:420px;" onclick="event.stopPropagation()">
+        <div class="popup-header">
+          <div>
+            <h4>🏢 Add New Building / Villa</h4>
+            <span class="popup-sub-villa">Create a new property sheet in Google Sheets</span>
+          </div>
+          <button type="button" class="popup-close-btn" onclick="closeAddVillaModal()">&times;</button>
+        </div>
+        <div class="popup-body">
+          <div class="form-group">
+            <label>Building / Villa Name</label>
+            <input type="text" id="new-b-name" placeholder="e.g. Villa-58 or Matar Qadeem" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addBuilding(); }">
+          </div>
+          <div class="popup-footer-btns" style="margin-top:14px;">
+            <button type="button" class="btn-cancel-modal" onclick="closeAddVillaModal()">Cancel</button>
+            <button type="button" class="btn btn-add" id="confirm-add-villa-btn" style="flex:1;" onclick="addBuilding()">+ Create Villa Sheet</button>
+          </div>
         </div>
       </div>
     </div>
@@ -606,6 +942,78 @@
     grandTotal: "0.00",
     rows: 0
   };
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast-msg");
+    if (!toast) return;
+    toast.innerText = message;
+    toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2400);
+  }
+
+  // Popup Modal Controllers for New Bill & New Villa
+  function openAddBillModal() {
+    if (!activeBuilding) {
+      alert("⚠️ প্রথমে ওপরের ড্রপডাউন থেকে একটি Building / Villa সিলেক্ট করুন!");
+      return;
+    }
+    document.getElementById("modal-villa-name").innerText = activeBuilding;
+    const dateInput = document.getElementById("u-date");
+    if (!dateInput.value) dateInput.valueAsDate = new Date();
+    updateLiveBillTotal();
+    document.getElementById("addBillModal").style.display = "flex";
+    setTimeout(() => {
+      const roomField = document.getElementById("u-room");
+      if (roomField) roomField.focus();
+    }, 80);
+  }
+
+  function closeAddBillModal(e) {
+    if (!e || e.target.id === "addBillModal") {
+      document.getElementById("addBillModal").style.display = "none";
+    }
+  }
+
+  function updateLiveBillTotal() {
+    const s = parseFloat(document.getElementById("u-service").value) || 0;
+    const r = parseFloat(document.getElementById("u-receipt").value) || 0;
+    const c = parseFloat(document.getElementById("u-car").value) || 0;
+    document.getElementById("modal-live-total").innerText = (s + r + c).toFixed(2) + " QAR";
+  }
+
+  function openAddVillaModal() {
+    document.getElementById("new-b-name").value = "";
+    document.getElementById("addVillaModal").style.display = "flex";
+    setTimeout(() => {
+      document.getElementById("new-b-name").focus();
+    }, 80);
+  }
+
+  function closeAddVillaModal(e) {
+    if (!e || e.target.id === "addVillaModal") {
+      document.getElementById("addVillaModal").style.display = "none";
+    }
+  }
+
+  // Keyboard shortcuts (Esc to close popups, Alt+N to open New Bill popup)
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      closeAddBillModal();
+      closeAddVillaModal();
+      closeModal();
+    }
+    if (e.altKey && (e.key === "n" || e.key === "N")) {
+      if (document.getElementById("main-app").style.display === "block" && activeBuilding && currentTab === "pending") {
+        e.preventDefault();
+        openAddBillModal();
+      }
+    }
+  });
 
   // Floating % Progress Controller
   let currentPct = 0;
@@ -767,7 +1175,7 @@
     let newPin = prompt("Enter New Password/PIN:");
     if (newPin && newPin.trim() !== "") {
       localStorage.setItem("gd_custom_pin", newPin.trim());
-      alert("✅ Password changed successfully!");
+      showToast("✅ Password changed successfully!");
     }
   }
 
@@ -854,6 +1262,7 @@
       await fetchBuildingRecords(activeBuilding, true, false);
     }
     finishSmoothProgress("100% Synced ✓");
+    showToast("✅ Latest online data synced!");
   }
 
   function onBuildingSelect() {
@@ -873,9 +1282,9 @@
     const name = document.getElementById('new-b-name').value.trim();
     if (!name) return;
 
-    const addBtn = document.querySelector('#building-control-card .btn-add');
+    const addBtn = document.getElementById('confirm-add-villa-btn');
     addBtn.disabled = true;
-    addBtn.innerText = "...";
+    addBtn.innerText = "Creating...";
     startSmoothProgress(15, "Creating Building...");
 
     try {
@@ -887,16 +1296,18 @@
 
       setFloatingProgress(60, "Updating List...");
       document.getElementById('new-b-name').value = '';
+      closeAddVillaModal();
       await fetchBuildingsList(true, false);
       document.getElementById('building-select').value = name;
       openBuildingPage(name, true);
       finishSmoothProgress("Added ✓");
+      showToast(`✅ "${name}" created & selected!`);
     } catch (e) {
       stopSmoothProgress();
       alert("❌ Error adding building!");
     } finally {
       addBtn.disabled = false;
-      addBtn.innerText = "+ Add";
+      addBtn.innerText = "+ Create Villa Sheet";
     }
   }
 
@@ -985,8 +1396,33 @@
     editingRowIndex = null;
     document.getElementById('tab-pending-btn').classList.toggle('active', tab === 'pending');
     document.getElementById('tab-closed-btn').classList.toggle('active', tab === 'closed');
-    document.getElementById('add-form-card').style.display = tab === 'pending' ? 'block' : 'none';
+    document.getElementById('open-bill-modal-btn').style.display = tab === 'pending' ? 'inline-flex' : 'none';
     document.getElementById('btn-close-act').style.display = tab === 'pending' ? 'block' : 'none';
+    renderView();
+  }
+
+  function clearSearchFilter() {
+    document.getElementById('search-box').value = '';
+    renderView();
+  }
+
+  function applyQuickDateFilter(preset) {
+    const fromEl = document.getElementById('filter-from');
+    const toEl = document.getElementById('filter-to');
+    const now = new Date();
+
+    if (preset === 'all') {
+      fromEl.value = '';
+      toEl.value = '';
+    } else if (preset === 'this_month') {
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+      fromEl.value = firstDay.toISOString().split('T')[0];
+      toEl.value = now.toISOString().split('T')[0];
+    } else if (preset === 'last_30') {
+      const past = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      fromEl.value = past.toISOString().split('T')[0];
+      toEl.value = now.toISOString().split('T')[0];
+    }
     renderView();
   }
 
@@ -1059,6 +1495,7 @@
       await fetchBuildingRecords(activeBuilding, true, false);
       setStatus("Saved ✓", "ok");
       finishSmoothProgress("Updated & Saved ✓");
+      showToast("✅ Row updated & saved!");
     } catch (err) {
       stopSmoothProgress();
       setStatus("Save Failed!", "error");
@@ -1121,6 +1558,7 @@
         await fetchBuildingRecords(activeBuilding, true, false);
         setStatus("Bill Saved ✓", "ok");
         finishSmoothProgress("Bill Uploaded ✓");
+        showToast("✅ Receipt bill uploaded!");
       } else {
         throw new Error(result.message || "Upload failed");
       }
@@ -1165,13 +1603,11 @@
     drawFinder(0, grid - 7);
     drawFinder(grid - 7, 0);
 
-    // Timing pattern
     for (let i = 8; i < grid - 8; i++) {
       matrix[6][i] = i % 2 === 0;
       matrix[i][6] = i % 2 === 0;
     }
 
-    // Encode payload bytes into deterministic data modules
     let hash = 2166136261;
     for (let i = 0; i < text.length; i++) {
       hash ^= text.charCodeAt(i);
@@ -1262,16 +1698,27 @@
     const plainText = buildSummaryText().replace(/\*/g, "");
     try {
       await navigator.clipboard.writeText(plainText);
-      alert("✅ Statement summary copied to clipboard!");
+      showToast("✅ Statement summary copied!");
     } catch (e) {
       prompt("Copy statement summary:", plainText);
     }
+  }
+
+  function toggleRoomChip(roomName) {
+    const searchInput = document.getElementById('search-box');
+    if (searchInput.value.trim().toLowerCase() === roomName.toLowerCase()) {
+      searchInput.value = '';
+    } else {
+      searchInput.value = roomName;
+    }
+    renderView();
   }
 
   function renderRoomBreakdown(rows) {
     const bar = document.getElementById("room-breakdown-bar");
     if (!bar) return;
 
+    const currentSearch = document.getElementById('search-box').value.trim().toLowerCase();
     const map = {};
     rows.forEach(r => {
       const roomKey = (r.roomNo || "General").toString().trim() || "General";
@@ -1280,26 +1727,32 @@
     });
 
     const entries = Object.entries(map);
-    if (entries.length <= 1) {
+    if (entries.length <= 1 && !currentSearch) {
       bar.innerHTML = "";
       return;
     }
 
-    bar.innerHTML = entries.map(([room, sum]) =>
-      `<span class="room-chip" title="Filter by ${escapeHtml(room)}" onclick="document.getElementById('search-box').value='${escapeHtml(room).replace(/'/g, "\\'")}'; renderView();">${escapeHtml(room)}: <strong>${sum.toFixed(2)}</strong></span>`
-    ).join("");
+    bar.innerHTML = entries.map(([room, sum]) => {
+      const isActive = currentSearch === room.toLowerCase();
+      return `<span class="room-chip ${isActive ? 'active-chip' : ''}" title="Click to toggle filter by ${escapeHtml(room)}" onclick="toggleRoomChip('${escapeHtml(room).replace(/'/g, "\\'")}')">${escapeHtml(room)}: <strong>${sum.toFixed(2)}</strong></span>`;
+    }).join("");
   }
 
   function renderView() {
     const from = document.getElementById('filter-from').value;
     const to = document.getElementById('filter-to').value;
-    const searchQuery = document.getElementById('search-box').value.toLowerCase().trim();
+    const searchInput = document.getElementById('search-box');
+    const searchQuery = searchInput.value.toLowerCase().trim();
+    const clearBtn = document.getElementById('clear-search-btn');
+    if (clearBtn) clearBtn.style.display = searchQuery ? 'inline-block' : 'none';
+
     const container = document.getElementById('sheet-container');
     const pBody = document.getElementById('print-tbody');
 
     let totService = 0, totReceipt = 0, totCar = 0, totGrand = 0;
 
-    let filtered = buildingRecords.filter(item => {
+    // Base records for room breakdown chips (before text search filter)
+    const tabDateFiltered = buildingRecords.filter(item => {
       let isClosed = item.closeDate && item.closeDate.toString().trim() !== "";
       if (currentTab === 'pending' && isClosed) return false;
       if (currentTab === 'closed' && !isClosed) return false;
@@ -1307,20 +1760,22 @@
       let cleanDate = item.updateDate ? item.updateDate.toString().split('T')[0] : '';
       if (from && cleanDate < from) return false;
       if (to && cleanDate > to) return false;
+      return true;
+    });
 
+    renderRoomBreakdown(tabDateFiltered);
+
+    let filtered = tabDateFiltered.filter(item => {
       if (searchQuery) {
         const roomMatch = item.roomNo && item.roomNo.toString().toLowerCase().includes(searchQuery);
         const workMatch = item.workDetails && item.workDetails.toString().toLowerCase().includes(searchQuery);
         if (!roomMatch && !workMatch) return false;
       }
-
       return true;
     });
 
-    renderRoomBreakdown(filtered);
-
     if (filtered.length === 0) {
-      container.innerHTML = `<div class="empty-state">No ${currentTab} records found for ${activeBuilding}.</div>`;
+      container.innerHTML = `<div class="empty-state">No ${currentTab} records found for <strong>${escapeHtml(activeBuilding)}</strong>.</div>`;
       pBody.innerHTML = '';
     } else {
       const wrapper = document.createElement('div');
@@ -1429,7 +1884,20 @@
         printFrag.appendChild(pTr);
       });
 
+      const tfoot = document.createElement('tfoot');
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="3">TOTAL (${filtered.length} Rows)</td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">${totService.toFixed(2)}</td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">${totReceipt.toFixed(2)}</td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">${totCar.toFixed(2)}</td>
+          <td style="text-align:right; color:#b91c1c; font-variant-numeric:tabular-nums;">${totGrand.toFixed(2)}</td>
+          <td style="text-align:center; font-size:11px; color:#475569;">QAR</td>
+        </tr>
+      `;
+
       table.appendChild(tbody);
+      table.appendChild(tfoot);
       wrapper.appendChild(table);
       container.innerHTML = '';
       container.appendChild(wrapper);
@@ -1545,13 +2013,14 @@
     window.print();
   }
 
+  // Popup Form Submission: Adds Row, Resets Form & Closes Popup Automatically
   document.getElementById('record-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!activeBuilding) return;
 
     const saveBtn = document.getElementById('save-btn');
     saveBtn.disabled = true;
-    saveBtn.innerText = "Adding Row & Uploading...";
+    saveBtn.innerText = "Saving & Uploading...";
     startSmoothProgress(15, "Saving Row...");
 
     const fileInput = document.getElementById('u-receipt-file');
@@ -1586,14 +2055,20 @@
       document.getElementById('u-service').value = "0";
       document.getElementById('u-receipt').value = "0";
       document.getElementById('u-car').value = "0";
+      updateLiveBillTotal();
+
+      // Close Popup Modal Automatically After Adding
+      closeAddBillModal();
+
       await fetchBuildingRecords(activeBuilding, true, false);
       finishSmoothProgress("Row Added ✓");
+      showToast("✅ New bill row added & popup closed!");
     } catch (err) {
       stopSmoothProgress();
       alert("❌ Error saving row! Please check your connection.");
     } finally {
       saveBtn.disabled = false;
-      saveBtn.innerText = "+ Add Row to Sheet";
+      saveBtn.innerText = "✅ Save & Add Row";
     }
   });
 
